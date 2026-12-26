@@ -4,6 +4,8 @@
 
 <h1 align="center">MonetSU</h1>
 
+<p align="center">简体中文 | <a href="README.en.md">English</a></p>
+
 <p align="center">
   <strong>支持无线调试、电脑 ADB 和 Root 启动，提供应用授权、ADB 插件、应用冻结、超级外置工具、自动化接入和终端工具</strong>
 </p>
