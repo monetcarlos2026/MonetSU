@@ -13,13 +13,16 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU"><img src="docs/badges/github.svg" alt="GitHub · monetcarlos2026/MonetSU"></a>
   <a href="LICENSE"><img src="docs/badges/license.svg" alt="License · Apache-2.0"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="https://img.shields.io/github/downloads/monetcarlos2026/MonetSU/total?style=flat&amp;label=GitHub%20Downloads&amp;labelColor=343e50&amp;color=1855a5" alt="Total GitHub release asset downloads" height="26"></a>
 </p>
 
 <p align="center">
-  <a href="#compatibility"><img src="docs/badges/android.svg" alt="Android 12 and later"></a>
+  <a href="#compatibility"><img src="docs/badges/android.svg" alt="Minimum supported Android version: Android 12 (API 31)"></a>
   <a href="#compatibility"><img src="docs/badges/api-level.svg" alt="Android API level 31 and later"></a>
   <a href="#compatibility"><img src="docs/badges/shizuku-api.svg" alt="Shizuku API 13.6 compatible"></a>
 </p>
+
+<p align="center">Downloads: <a href="https://github.com/monetcarlos2026/MonetSU/releases">GitHub Releases</a> · <a href="https://gitee.com/monetcarlos/monetsu/releases">Gitee Releases</a></p>
 
 ## Overview
 

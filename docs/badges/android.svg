@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="108" height="26" viewBox="0 0 108 26">
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="26" viewBox="0 0 134 26" role="img" aria-label="Min Android: 12+">
   <clipPath id="badge-shape">
-    <path d="M16 0H92C108 0 108 0 108 12V14C108 26 108 26 92 26H16C0 26 0 26 0 14V12C0 0 0 0 16 0Z"/>
+    <path d="M16 0H118C134 0 134 0 134 12V14C134 26 134 26 118 26H16C0 26 0 26 0 14V12C0 0 0 0 16 0Z"/>
   </clipPath>
   <g clip-path="url(#badge-shape)">
-    <rect width="108" height="26" fill="#343e50"/>
-    <rect x="65" width="43" height="26" fill="#13704a"/>
+    <rect width="134" height="26" fill="#343e50"/>
+    <rect x="91" width="43" height="26" fill="#13704a"/>
   </g>
   <g fill="#fff" font-family="Verdana, Arial, sans-serif" font-size="10" text-anchor="middle">
-    <text x="32.5" y="16.5">Android</text>
-    <text x="86.5" y="16.5" font-weight="bold">12+</text>
+    <text x="45.5" y="16.5">Min Android</text>
+    <text x="112.5" y="16.5" font-weight="bold">12+</text>
   </g>
 </svg>
