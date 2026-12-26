@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="26" viewBox="0 0 143 26">
+  <clipPath id="badge-shape">
+    <path d="M16 0H127C143 0 143 0 143 12V14C143 26 143 26 127 26H16C0 26 0 26 0 14V12C0 0 0 0 16 0Z"/>
+  </clipPath>
+  <g clip-path="url(#badge-shape)">
+    <rect width="143" height="26" fill="#343e50"/>
+    <rect x="65" width="78" height="26" fill="#aa403d"/>
+  </g>
+  <g fill="#fff" font-family="Verdana, Arial, sans-serif" font-size="10" text-anchor="middle">
+    <text x="32.5" y="16.5">Gitee</text>
+    <text x="104" y="16.5" font-weight="bold">Releases</text>
+  </g>
+</svg>
