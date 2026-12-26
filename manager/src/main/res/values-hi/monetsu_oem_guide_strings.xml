@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_oem_guide_xiaomi">सेटिंग → ऐप → बैकग्राउंड ऑटोस्टार्ट। MonetSU को अनुमति दें और बैटरी सेटिंग में उपलब्ध होने पर कोई प्रतिबंध नहीं चुनें</string>
+    <string name="ms_oem_guide_huawei">सेटिंग या फ़ोन मैनेजर → ऐप लॉन्च। MonetSU को मैन्युअल प्रबंधन पर रखें और ऑटो-लॉन्च, सेकेंडरी लॉन्च तथा बैकग्राउंड में चलने की अनुमति दें</string>
+    <string name="ms_oem_guide_oplus">सेटिंग → ऐप → ऑटो लॉन्च, या ऐप की जानकारी → बैटरी उपयोग। उपलब्ध होने पर MonetSU को अपने आप शुरू होने और बैकग्राउंड में चलने की अनुमति दें</string>
+    <string name="ms_oem_guide_vivo">सेटिंग या iManager → ऐप प्रबंधन → ऑटोस्टार्ट में MonetSU को अनुमति दें और उपलब्ध होने पर बैटरी सेटिंग में अधिक बैकग्राउंड बिजली उपयोग की अनुमति दें</string>
+    <string name="ms_oem_guide_samsung">सेटिंग → बैटरी → बैकग्राउंड उपयोग सीमाएँ। MonetSU को कभी अपने आप स्लीप न होने वाले ऐप में जोड़ें और ऐप की जानकारी → बैटरी में उपलब्ध होने पर अप्रतिबंधित चुनें</string>
+    <string name="ms_oem_guide_asus">मोबाइल मैनेजर → ऑटोस्टार्ट मैनेजर। उपलब्ध होने पर MonetSU को अपने आप शुरू होने की अनुमति दें</string>
+    <string name="ms_oem_guide_meizu">सुरक्षा → अनुमतियाँ → ऑटोस्टार्ट या बैटरी प्रबंधन। MonetSU को अपने आप शुरू होने और बैकग्राउंड में चलने की अनुमति दें</string>
+    <string name="ms_oem_guide_transsion">Phone Master → ऐप प्रबंधन → ऑटोस्टार्ट। उपलब्ध होने पर MonetSU को अनुमति दें</string>
+    <string name="ms_oem_guide_fallback">इस सिस्टम संस्करण में निर्माता की सेटिंग खुल नहीं सकती। मेनू के नाम अलग हो सकते हैं। नीचे सिस्टम सेटिंग में मैन्युअल रूप से अनुमति दें; MonetSU अनुमतियाँ अपने आप नहीं बदलेगा</string>
+    <string name="ms_oem_guide_open_settings">सिस्टम सेटिंग खोलें</string>
+</resources>

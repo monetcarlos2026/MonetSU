@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">Detect authorized local TCP ports</string>
+    <string name="ms_tcp_discover_start">Detect local port and start</string>
+    <string name="ms_tcp_discovering">Checking local port candidates…</string>
+    <string name="ms_tcp_discover_hint">Check only known ports on this device with the existing ADB key. No LAN scan, new listener or pairing bypass</string>
+    <string name="ms_tcp_discover_none">No authorized local TCP port found. Use wireless pairing or an existing authorized connection</string>
+    <string name="ms_tcp_persist">Persistent TCP (Root)</string>
+    <string name="ms_tcp_persist_hint">Optional: keep an authenticated MonetSU TCP port across reboots using Root. Off by default; does not bypass ADB authorization</string>
+    <string name="ms_tcp_persist_recorded">Port %1$d · last verified</string>
+    <string name="ms_tcp_persist_pending">Port %1$d · recovery may be needed</string>
+    <string name="ms_tcp_persist_enable">Enable persistent TCP</string>
+    <string name="ms_tcp_persist_disable">Restore persistent TCP setting</string>
+    <string name="ms_tcp_persist_warning">Root will keep this authenticated non-TLS ADB port open after reboot. The LAN may be able to reach it; use only a trusted network and restore the setting before uninstalling MonetSU</string>
+    <string name="ms_tcp_persist_disable_confirm">Restore the previously inactive persistent setting? The current boot TCP listener may still need to be closed separately</string>
+    <string name="ms_tcp_persist_owned_required">First activate and verify a TCP port created by MonetSU</string>
+    <string name="ms_tcp_persist_root">Root authorization is required</string>
+    <string name="ms_tcp_persist_failed">The persistent TCP setting could not be verified. Check Root and device policy; retry restoration if a pending record remains</string>
+    <string name="ms_tcp_persist_external">An external persistent TCP setting is present; it was not changed</string>
+    <string name="ms_tcp_persist_disable_first">Restore the persistent TCP setting before closing this port</string>
+    <string name="ms_huawei_compat_title">Huawei compatibility startup</string>
+    <string name="ms_huawei_compat_hint">For Huawei devices that still support Android apps and ADB (not native HarmonyOS) to try</string>
+    <string name="ms_huawei_compat_detail">Connects only to a local ADB service already authorized for this app. It does not enable ports automatically or bypass system security. Devices without Android ADB are not supported</string>
+</resources>

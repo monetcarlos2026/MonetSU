@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_oem_guide_xiaomi">Ayarlar → Uygulamalar → Arka planda otomatik başlatma. MonetSU\'ya izin verin ve varsa pil ayarlarında Kısıtlama yok seçeneğini seçin</string>
+    <string name="ms_oem_guide_huawei">Ayarlar veya Telefon Yöneticisi → Uygulama başlatma. MonetSU\'yu elle yönetin ve otomatik başlatma, ikincil başlatma ve arka planda çalışmaya izin verin</string>
+    <string name="ms_oem_guide_oplus">Ayarlar → Uygulamalar → Otomatik başlatma veya Uygulama bilgisi → Pil kullanımı. Varsa MonetSU\'nun otomatik başlamasına ve arka planda çalışmasına izin verin</string>
+    <string name="ms_oem_guide_vivo">Ayarlar veya iManager → Uygulama yönetimi → Otomatik başlatma. MonetSU\'ya izin verin ve varsa pil ayarlarında arka planda yüksek güç kullanımını etkinleştirin</string>
+    <string name="ms_oem_guide_samsung">Ayarlar → Pil → Arka plan kullanım sınırları. MonetSU\'yu otomatik uykuya alınmayan uygulamalara ekleyin ve varsa Uygulama bilgisi → Pil bölümünde Kısıtlanmamış seçeneğini seçin</string>
+    <string name="ms_oem_guide_asus">Mobile Manager → Otomatik başlatma yöneticisi. Varsa MonetSU\'ya izin verin</string>
+    <string name="ms_oem_guide_meizu">Güvenlik → İzinler → Otomatik başlatma veya pil yönetimi. MonetSU\'nun otomatik başlamasına ve arka planda çalışmasına izin verin</string>
+    <string name="ms_oem_guide_transsion">Phone Master → Uygulama yönetimi → Otomatik başlatma. Varsa MonetSU\'ya izin verin</string>
+    <string name="ms_oem_guide_fallback">Bu sistem sürümünde üretici ayarları açılamıyor. Menü adları farklı olabilir. Aşağıdaki sistem ayarlarında elle izin verin; MonetSU izinleri otomatik değiştirmez</string>
+    <string name="ms_oem_guide_open_settings">Sistem ayarlarını aç</string>
+</resources>

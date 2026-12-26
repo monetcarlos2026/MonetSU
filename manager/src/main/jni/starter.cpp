@@ -6,6 +6,9 @@
 #include <linux/capability.h>
 #include <sys/prctl.h>
 #include <sys/syscall.h>
+#include <sys/wait.h>
+#include <poll.h>
+#include <signal.h>
 #include <unistd.h>
 #include <dirent.h>
 #include <ctime>
@@ -172,18 +175,48 @@ v_current = (uintptr_t) v + v_size - sizeof(char *); \
 
 static pid_t spawn_detached(const char *path, const char *main_class, const char *process_name,
                             const char *user = nullptr, bool root_dropped = false) {
+    // The ADB shell may close as soon as its command exits. The child
+    // must finish detaching before its parent reports success; otherwise
+    // Android can send SIGHUP to both children before setsid() executes.
+    int ready[2];
+    if (pipe2(ready, O_CLOEXEC) != 0) return -1;
     pid_t pid = fork();
     if (pid == 0) {
-        setsid();
-        chdir("/");
+        close(ready[0]);
+        if (setsid() == -1 || chdir("/") == -1) _exit(EXIT_FATAL_FORK);
         int fd = open("/dev/null", O_RDWR);
-        if (fd != -1) {
-            dup2(fd, STDIN_FILENO);
-            dup2(fd, STDOUT_FILENO);
-            dup2(fd, STDERR_FILENO);
-            if (fd > 2) close(fd);
+        if (fd < 0 || dup2(fd, STDIN_FILENO) < 0 ||
+            dup2(fd, STDOUT_FILENO) < 0 || dup2(fd, STDERR_FILENO) < 0) {
+            _exit(EXIT_FATAL_FORK);
         }
+        if (fd > 2) close(fd);
+        char ok = 1;
+        ssize_t written;
+        do { written = write(ready[1], &ok, 1); } while (written < 0 && errno == EINTR);
+        close(ready[1]);
+        if (written != 1) _exit(EXIT_FATAL_FORK);
         run_server(path, main_class, process_name, user, root_dropped);
+        _exit(EXIT_FATAL_APP_PROCESS);
+    }
+    close(ready[1]);
+    if (pid < 0) {
+        close(ready[0]);
+        return -1;
+    }
+    pollfd event{ready[0], POLLIN, 0};
+    int result;
+    do { result = poll(&event, 1, 3000); } while (result < 0 && errno == EINTR);
+    char ok = 0;
+    ssize_t count = result > 0 ? read(ready[0], &ok, 1) : -1;
+    close(ready[0]);
+    if (count != 1 || ok != 1) {
+        // pid is our unreaped child, never a process selected from outside.
+        int status;
+        if (waitpid(pid, &status, WNOHANG) == 0) {
+            kill(pid, SIGKILL);
+            while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {}
+        }
+        return -1;
     }
     return pid;
 }
@@ -357,6 +390,10 @@ int main(int argc, char *argv[]) {
         for (auto pid : candidates) {
             if (is_server_process(pid) && !runs_previous_installation(pid, apk_path)) {
                 printf("info: MonetSU is already running\n");
+                if (uid == 2000 && offline_user) {
+                    if (spawn_offline_starter(apk_path.c_str(), offline_user) < 0)
+                        printf("warn: couldn't prepare offline startup\n");
+                }
                 return EXIT_SUCCESS;
             }
         }
@@ -368,6 +405,10 @@ int main(int argc, char *argv[]) {
             if (!is_server_process(pid)) continue;
             if (start_only_if_stopped && !runs_previous_installation(pid, apk_path)) {
                 printf("info: MonetSU is already running\n");
+                if (uid == 2000 && offline_user) {
+                    if (spawn_offline_starter(apk_path.c_str(), offline_user) < 0)
+                        printf("warn: couldn't prepare offline startup\n");
+                }
                 return EXIT_SUCCESS;
             }
             if (kill(pid, SIGKILL) == 0) {

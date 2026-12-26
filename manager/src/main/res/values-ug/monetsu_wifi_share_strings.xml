@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi قىزىق نۇقتىسىنى ئورتاقلىشىش</string>
+    <string name="ms_wifi_share_home_hint">سىستېما قىزىق نۇقتىسى ئارقىلىق ئۇلانغان Wi-Fi نى ئورتاقلىشىش</string>
+    <string name="ms_wifi_share_intro">سىستېما قوللىسا بۇ تېلېفوننىڭ قىزىق نۇقتىسىغا ئۇلانغان ئۈسكۈنىلەر نۆۋەتتىكى Wi-Fi تورىنى زىيارەت قىلالايدۇ</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi ۋە قىزىق نۇقتىنى بىرلا ۋاقىتتا ئىشلىتىش</string>
+    <string name="ms_wifi_share_supported">قوللايدۇ</string>
+    <string name="ms_wifi_share_unsupported">قوللىمايدۇ</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi ئۇلىنىشى</string>
+    <string name="ms_wifi_share_connected">ئۇلانغان</string>
+    <string name="ms_wifi_share_disconnected">ئۇلانمىغان</string>
+    <string name="ms_wifi_share_hotspot">سىستېما Wi-Fi قىزىق نۇقتىسى</string>
+    <string name="ms_wifi_share_on">ئېچىلغان</string>
+    <string name="ms_wifi_share_off">تاقالغان</string>
+    <string name="ms_wifi_share_mobile">كۆڭۈلدىكى SIM نىڭ كۆچمە سانلىق مەلۇماتى</string>
+    <string name="ms_wifi_share_notice">Android قىزىق نۇقتىنىڭ تور مەنبەسىنى تاللايدۇ. كۆچمە تور ھەققىدىن ساقلىنىش ئۈچۈن قىزىق نۇقتىنى ئېچىشتىن بۇرۇن بارلىق SIM نىڭ كۆچمە سانلىق مەلۇماتىنى قولدا تاقاڭ، Wi-Fi ئۈزۈلگەندە قىزىق نۇقتىنى تاقاڭ. بۇ ھالەتلەر ئەمەلىي تور مەنبەسىنى دەلىللىمەيدۇ</string>
+    <string name="ms_wifi_share_restricted">ئۈسكۈنە سىياسىتى تور ئورتاقلىشىشنى چەكلەيدۇ</string>
+    <string name="ms_wifi_share_open_hotspot">قىزىق نۇقتا تەڭشىكىنى ئېچىش</string>
+    <string name="ms_wifi_share_open_wifi">Wi-Fi تەڭشىكىنى ئېچىش</string>
+    <string name="ms_wifi_share_open_data">كۆچمە سانلىق مەلۇمات تەڭشىكىنى ئېچىش</string>
+    <string name="ms_wifi_share_unknown">نامەلۇم</string>
+    <string name="ms_wifi_share_settings_unavailable">سىستېما تەڭشىكىنى ئاچقىلى بولمايدۇ</string>
+</resources>

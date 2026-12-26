@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi 熱點分享</string>
+    <string name="ms_wifi_share_home_hint">透過系統熱點分享目前連線的 Wi-Fi 網路</string>
+    <string name="ms_wifi_share_intro">在系統支援的情況下，讓連線至本機熱點的裝置存取本機目前的 Wi-Fi 網路</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi 與熱點並行</string>
+    <string name="ms_wifi_share_supported">支援</string>
+    <string name="ms_wifi_share_unsupported">不支援</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi 連線</string>
+    <string name="ms_wifi_share_connected">已連線</string>
+    <string name="ms_wifi_share_disconnected">未連線</string>
+    <string name="ms_wifi_share_hotspot">系統 Wi-Fi 熱點</string>
+    <string name="ms_wifi_share_on">已開啟</string>
+    <string name="ms_wifi_share_off">已關閉</string>
+    <string name="ms_wifi_share_mobile">預設 SIM 卡行動數據</string>
+    <string name="ms_wifi_share_notice">熱點網路來源由 Android 系統選擇。為避免產生行動數據費用，請在開啟熱點前手動關閉所有 SIM 卡的行動數據，Wi-Fi 中斷後關閉熱點。本頁狀態無法確認熱點實際使用的上游網路</string>
+    <string name="ms_wifi_share_restricted">裝置政策限制網路分享</string>
+    <string name="ms_wifi_share_open_hotspot">開啟熱點設定</string>
+    <string name="ms_wifi_share_open_wifi">開啟 Wi-Fi 設定</string>
+    <string name="ms_wifi_share_open_data">開啟行動數據設定</string>
+    <string name="ms_wifi_share_unknown">無法確認</string>
+    <string name="ms_wifi_share_settings_unavailable">無法開啟系統設定</string>
+</resources>

@@ -121,19 +121,22 @@ class DeviceOwnerActivity : SubpageActivity() {
                     Dialog(onDismissRequest = { confirmRemoval = null }) {
                         val entrance = rememberDialogEntrance()
                         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                            Column(
-                                Modifier.verticalScroll(rememberScrollState()).padding(18.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            FixedDialogLayout(
+                                padding = 18.dp, spacing = 12.dp,
+                                header = {
+                                    Label(stringResource(R.string.ms_owner_remove), 20, weight = FontWeight.SemiBold)
+                                },
+                                footer = {
+                                    Action(stringResource(R.string.ms_owner_remove), Modifier.fillMaxWidth(), danger = true) {
+                                        confirmRemoval = null
+                                        removeOwnAdmin(role)
+                                    }
+                                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) {
+                                        confirmRemoval = null
+                                    }
+                                },
                             ) {
-                                Label(stringResource(R.string.ms_owner_remove), 20, weight = FontWeight.SemiBold)
                                 Label(stringResource(R.string.ms_owner_remove_detail), 15)
-                                Action(stringResource(R.string.ms_owner_remove), Modifier.fillMaxWidth(), danger = true) {
-                                    confirmRemoval = null
-                                    removeOwnAdmin(role)
-                                }
-                                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) {
-                                    confirmRemoval = null
-                                }
                             }
                         }
                     }

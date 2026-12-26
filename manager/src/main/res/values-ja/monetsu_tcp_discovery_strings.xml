@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">許可済みローカル TCP ポートを検出</string>
+    <string name="ms_tcp_discover_start">ローカルポートを検出して起動</string>
+    <string name="ms_tcp_discovering">ローカルポート候補を確認中…</string>
+    <string name="ms_tcp_discover_hint">既存の ADB キーでこの端末の既知のポートのみを確認します。LAN スキャン、新規リスナーの作成、ペア設定の回避は行いません</string>
+    <string name="ms_tcp_discover_none">許可済みのローカル TCP ポートが見つかりません。ワイヤレスペア設定または既存の許可済み接続を使用してください</string>
+    <string name="ms_tcp_persist">TCP の永続化（Root）</string>
+    <string name="ms_tcp_persist_hint">任意の設定：Root で認証済み MonetSU TCP ポートを端末再起動後も保持します。デフォルトはオフで、ADB 認証を回避することはありません</string>
+    <string name="ms_tcp_persist_recorded">ポート %1$d · 前回の確認済み</string>
+    <string name="ms_tcp_persist_pending">ポート %1$d · 復旧が必要な場合があります</string>
+    <string name="ms_tcp_persist_enable">TCP の永続化を有効化</string>
+    <string name="ms_tcp_persist_disable">TCP 永続化の設定を復元</string>
+    <string name="ms_tcp_persist_warning">Root によって、端末の再起動後もこの認証済みの非 TLS ADB ポートを開いたままにします。LAN からアクセス可能になる場合があります。信頼できるネットワークでのみ使用し、MonetSU をアンインストールする前に設定を復元してください</string>
+    <string name="ms_tcp_persist_disable_confirm">以前の無効な永続化設定を復元しますか？現在有効な TCP リスナーは別途閉じる必要がある場合があります</string>
+    <string name="ms_tcp_persist_owned_required">まず MonetSU で作成した TCP ポートを有効化し、確認してください</string>
+    <string name="ms_tcp_persist_root">Root の許可が必要です</string>
+    <string name="ms_tcp_persist_failed">TCP 永続化設定を確認できませんでした。Root と端末ポリシーを確認してください。保留記録が残っている場合は設定の復元を再試行します</string>
+    <string name="ms_tcp_persist_external">外部の TCP 永続化設定が存在します。変更は行っていません</string>
+    <string name="ms_tcp_persist_disable_first">このポートを閉じる前に TCP 永続化設定を復元してください</string>
+    <string name="ms_huawei_compat_title">Huawei 互換起動</string>
+    <string name="ms_huawei_compat_hint">Android アプリと ADB に対応する Huawei 端末（ネイティブ HarmonyOS を除く）向けの試用機能</string>
+    <string name="ms_huawei_compat_detail">本アプリに承認済みの端末内 ADB サービスにのみ接続します。ポートの自動開放やシステムのセキュリティ制限の回避は行いません。Android ADB 非対応端末では利用できません</string>
+</resources>

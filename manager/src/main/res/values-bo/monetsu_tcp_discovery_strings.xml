@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">ཆོག་མཆན་ཡོད་པའི་ས་གནས་ TCP མཐུད་སྒོ་འཚོལ</string>
+    <string name="ms_tcp_discover_start">ས་གནས་མཐུད་སྒོ་རང་འགུལ་འཚོལ་ནས་འགོ་འཛུགས</string>
+    <string name="ms_tcp_discovering">ས་གནས་མཐུད་སྒོ་བརྟག་བཞིན་ཡོད…</string>
+    <string name="ms_tcp_discover_hint">ADB ལྡེ་མིག་ཡོད་པས་སྒྲིག་ཆས་རང་གི་མཐུད་སྒོ་བརྟག དྲ་རྒྱ་གཞན་མི་འཚོལ། སྒོ་གསར་པ་མི་ཕྱེ། སྦྲེལ་མཐུད་ཆོག་མཆན་མི་བརྒལ</string>
+    <string name="ms_tcp_discover_none">ཆོག་མཆན་ཡོད་པའི་ས་གནས་ TCP མཐུད་སྒོ་མ་རྙེད། སྐུད་མེད་སྦྲེལ་མཐུད་དམ་ཆོག་མཆན་ཡོད་པའི་སྦྲེལ་མཐུད་སྤྱོད</string>
+    <string name="ms_tcp_persist">རྒྱུན་གནས་ TCP (Root)</string>
+    <string name="ms_tcp_persist_hint">གདམ་ཁ། Root ཐོག་ནས་སྒྲིག་ཆས་བསྐྱར་འབྱེད་རྗེས་ཀྱང་ MonetSU TCP གནས་པར་བྱེད། སྔོན་སྒྲིག་ཁ་རྒྱག་པ། ADB ཆོག་མཆན་མི་བརྒལ</string>
+    <string name="ms_tcp_persist_recorded">མཐུད་སྒོ་ %1$d · སྔོན་མ་བདེན་དཔང་བྱས</string>
+    <string name="ms_tcp_persist_pending">མཐུད་སྒོ་ %1$d · སླར་གསོ་དགོས་སྲིད</string>
+    <string name="ms_tcp_persist_enable">རྒྱུན་གནས་ TCP ཁ་ཕྱེ</string>
+    <string name="ms_tcp_persist_disable">རྒྱུན་གནས་ TCP སྒྲིག་འགོད་སླར་གསོ</string>
+    <string name="ms_tcp_persist_warning">Root ཡིས་དཔང་རྟགས་ཡོད་པའི་ TLS མེད་པའི་ ADB སྒོ་བསྐྱར་འབྱེད་རྗེས་ཀྱང་ཁ་ཕྱེ་བར་བྱེད། ས་གནས་དྲ་རྒྱས་འཛུལ་ཐུབ་སྲིད། ཡིད་ཆེས་དྲ་རྒྱ་ཁོ་ན་སྤྱོད་ཅིང་ MonetSU མ་བསུབ་སྔོན་སྒྲིག་འགོད་སླར་གསོ</string>
+    <string name="ms_tcp_persist_disable_confirm">སྔོན་མའི་ཁ་བརྒྱབ་པའི་རྒྱུན་གནས་སྒྲིག་འགོད་སླར་གསོ་བྱེད་དམ། ད་ལྟའི་ TCP སྒོ་ལོགས་སུ་རྒྱག་དགོས་སྲིད</string>
+    <string name="ms_tcp_persist_owned_required">སྔོན་ལ་ MonetSU ཡིས་བཟོས་པའི་ TCP སྒོ་ཁ་ཕྱེ་ནས་བདེན་དཔང་བྱེད</string>
+    <string name="ms_tcp_persist_root">Root ཆོག་མཆན་དགོས</string>
+    <string name="ms_tcp_persist_failed">རྒྱུན་གནས་ TCP སྒྲིག་འགོད་བདེན་དཔང་མི་ཐུབ། Root དང་སྒྲིག་ཆས་སྲིད་ཇུས་བརྟག ཟིན་ཐོ་ལྷག་ན་བསྐྱར་དུ་སླར་གསོ</string>
+    <string name="ms_tcp_persist_external">ཕྱི་ནང་གི་རྒྱུན་གནས་ TCP སྒྲིག་འགོད་ཡོད། བཟོ་བཅོས་མ་བྱས</string>
+    <string name="ms_tcp_persist_disable_first">མཐུད་སྒོ་མ་བརྒྱབ་སྔོན་རྒྱུན་གནས་ TCP སྒྲིག་འགོད་སླར་གསོ</string>
+    <string name="ms_huawei_compat_title">Huawei མཐུན་སྒྲིག་འགོ་སློང་།</string>
+    <string name="ms_huawei_compat_hint">Android མཉེན་ཆས་དང་ ADB ལ་རྒྱབ་སྐྱོར་ཡོད་པའི Huawei འཕྲུལ་ཆས (HarmonyOS རང་ཚུགས་མིན་པ) ལ་ཚོད་ལྟ་བྱ་ཐུབ།</string>
+    <string name="ms_huawei_compat_detail">མཉེན་ཆས་འདིར་སྔོན་ནས་ཆོག་མཆན་ཐོབ་པའི་རང་གི ADB ཞབས་ཞུ་ཁོ་ནར་མཐུད། རང་འགུལ་གྱིས་མཐུད་སྒོ་མི་ཕྱེ་ཞིང་མ་ལག་བདེ་འཇགས་ཀྱི་ཚད་བཀག་ལས་མི་འདའ། Android ADB མེད་པའི་འཕྲུལ་ཆས་ལ་མི་འཚམ།</string>
+</resources>

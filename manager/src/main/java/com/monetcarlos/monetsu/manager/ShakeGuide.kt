@@ -77,11 +77,17 @@ internal fun ShakeGuide(lifecycle: Lifecycle, @StringRes page: Int, @StringRes i
         Dialog(onDismissRequest = { open = false }) {
             val entrance = rememberDialogEntrance()
             GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Label(stringResource(R.string.ms_current_screen_guide), 21, weight = FontWeight.Bold)
+                FixedDialogLayout(
+                    padding = 20.dp, spacing = 14.dp,
+                    header = {
+                        Label(stringResource(R.string.ms_current_screen_guide), 21, weight = FontWeight.Bold)
+                    },
+                    footer = {
+                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { open = false }
+                    },
+                ) {
                     Label(stringResource(page), 17, weight = FontWeight.Medium)
                     Label(stringResource(instruction), 15, muted())
-                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { open = false }
                 }
             }
         }

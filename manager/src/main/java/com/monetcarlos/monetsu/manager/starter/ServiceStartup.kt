@@ -19,11 +19,13 @@ import com.monetcarlos.monetsu.manager.adb.AdbKey
 import com.monetcarlos.monetsu.manager.adb.AdbKeyException
 import com.monetcarlos.monetsu.manager.adb.AdbMdns
 import com.monetcarlos.monetsu.manager.adb.PairingStatus
+import com.monetcarlos.monetsu.manager.adb.LocalNetworkAccess
 import com.monetcarlos.monetsu.manager.adb.PreferenceAdbKeyStore
 import com.monetcarlos.monetsu.manager.application
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal.Event
 import com.monetcarlos.monetsu.manager.utils.UserHandleCompat
+import com.monetcarlos.monetsu.manager.utils.EnvironmentUtils
 import com.monetcarlos.monetsu.manager.tools.DebugPauseService
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.CancellationException
@@ -88,6 +90,7 @@ internal enum class StartFailure(val retryable: Boolean, @param:StringRes val me
     ROOT_BINDER_BLOCKED(false, R.string.ms_root_binder_blocked),
     PAIR_REQUIRED(false, R.string.ms_pair_required),
     DEBUGGING_OFF(false, R.string.ms_diag_debugging_off),
+    LOCAL_NETWORK_DENIED(false, R.string.ms_local_network_needed),
     DISCOVERY_TIMEOUT(true, R.string.ms_diag_discovery_timeout),
     DISCOVERY_FAILED(true, R.string.ms_diag_discovery_failed),
     CONNECTION(true, R.string.cannot_connect_port),
@@ -124,6 +127,7 @@ internal object ServiceStartup {
         prepareOnly: Boolean = false,
         replaceRunning: Boolean = false,
         temporaryWireless: Boolean = false,
+        requireTcp: Boolean = false,
         output: (String) -> Unit = {},
     ): Boolean {
         val atRequest = liveBinder()
@@ -148,30 +152,11 @@ internal object ServiceStartup {
                 try {
                     StartupJournal.record(Event.START, origin)
                     withContext(Dispatchers.IO) {
-                        when {
-                            offline -> {
-                                ensureAllowed(allowed)
-                                if (!runCatching { OfflineAccess.start() }.getOrDefault(false)) {
-                                    throw StartException(StartFailure.OFFLINE_UNAVAILABLE)
-                                }
-                            }
-                            mode == StartMode.ROOT -> startRoot(output, allowed, replace)
-                            !prepareOnly && TcpDebugging.selectedPort() != null -> {
-                                val port = checkNotNull(TcpDebugging.selectedPort())
-                                ensureAllowed(allowed)
-                                output(application.getString(R.string.ms_tcp_connecting, port))
-                                TcpDebugging.connectSelected(port).use { client ->
-                                    ensureAllowed(allowed)
-                                    try {
-                                        sendWirelessCommand(client, output, false, replace)
-                                    } catch (_: SocketTimeoutException) {
-                                        // Wait for the binder without resending.
-                                    }
-                                }
-                            }
-                            else -> startWirelessCommand(network, output, allowed, source, prepareOnly, replace) {
-                                    enabledByMonetSU = true
-                                }
+                        if (mode == StartMode.ROOT) {
+                            startRoot(output, allowed, replace)
+                        } else {
+                            startAdbCommand(network, output, allowed, source, offline, prepareOnly,
+                                replace, requireTcp) { enabledByMonetSU = true }
                         }
                     }
                     if (prepareOnly) {
@@ -187,7 +172,19 @@ internal object ServiceStartup {
                         throw StartException(StartFailure.SERVICE_TIMEOUT)
                     }
                     StartupJournal.record(Event.CONNECTED, origin)
+                    // A successful service binder can arrive before the authorized
+                    // offline helper. Let it publish before displaying startup success.
+                    if (mode == StartMode.WIRELESS && OfflineAccess.isEnabled() && !OfflineAccess.canStart()) {
+                        val ready = withTimeoutOrNull(5_000L) { OfflineAccess.connection.filterNotNull().first() }
+                        if (ready != null && OfflineAccess.canStart()) {
+                            StartupJournal.record(Event.OFFLINE_READY, origin)
+                        } else {
+                            StartupJournal.record(Event.FAILED, "$origin / OFFLINE_UNAVAILABLE")
+                            output(application.getString(R.string.ms_offline_unavailable))
+                        }
+                    }
                     disableUsbDebuggingIfRequested()
+                    if (source == StartSource.MANUAL) DebuggingPreferences.enableUsbAfterManualStart(application)
                     true
                 } finally {
                     if (temporaryWireless && enabledByMonetSU) {
@@ -284,6 +281,70 @@ internal object ServiceStartup {
         }
     }
 
+    /**
+     * Manual restart may use either previously authorized local transport.
+     * A failed connection is safe to fall back from; a sent command is not
+     * automatically repeated. Strict TCP boot mode retains its own semantics.
+     */
+    private suspend fun startAdbCommand(
+        network: Network?, output: (String) -> Unit, allowed: () -> Boolean,
+        source: StartSource, offline: Boolean, prepareOnly: Boolean, replace: Boolean,
+        requireTcp: Boolean, onWirelessEnabled: () -> Unit
+    ) {
+        val manualFallback = source == StartSource.MANUAL && !prepareOnly && !replace && !requireTcp
+        suspend fun startOffline(): Boolean {
+            ensureAllowed(allowed)
+            if (!OfflineAccess.canStart()) return false
+            output(application.getString(R.string.ms_offline_start))
+            return try {
+                OfflineAccess.start()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) { false }
+        }
+        if (offline && startOffline()) return
+        if (offline && !manualFallback) throw StartException(StartFailure.OFFLINE_UNAVAILABLE)
+        if (offline) StartupJournal.record(Event.RETRY, "MANUAL / OFFLINE_UNAVAILABLE")
+
+        val port = if (prepareOnly) null else TcpDebugging.selectedPort()
+        if (port != null) {
+            ensureAllowed(allowed)
+            output(application.getString(R.string.ms_tcp_connecting, port))
+            val client = try {
+                TcpDebugging.connectSelected(port)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (!manualFallback) throw error
+                // Keep the journal and listener ownership; only its live
+                // verification is stale. Never change daemon properties here.
+                TcpDebugging.markUnavailable(port)
+                StartupJournal.record(Event.RETRY, "MANUAL / TCP_UNAVAILABLE")
+                null
+            }
+            if (client != null) {
+                client.use {
+                    ensureAllowed(allowed)
+                    try {
+                        sendWirelessCommand(it, output, false, replace)
+                    } catch (_: SocketTimeoutException) {
+                        // The shell may have received the command; await binder.
+                    }
+                }
+                return
+            }
+        }
+        if (requireTcp) throw StartException(StartFailure.TCP_UNAVAILABLE)
+        if (manualFallback && !offline &&
+            Settings.Global.getInt(application.contentResolver, WIFI_DEBUGGING, 0) != 1 &&
+            startOffline()) return
+
+        // No new pairing or debugging authorization is granted automatically.
+        // Existing preferences still govern restoration of wireless debugging.
+        output(application.getString(R.string.ms_wireless_start))
+        startWirelessCommand(network, output, allowed, source, prepareOnly, replace, onWirelessEnabled)
+    }
+
     private suspend fun startWirelessCommand(
         network: Network?,
         output: (String) -> Unit,
@@ -307,7 +368,7 @@ internal object ServiceStartup {
             if (!replace && !prepareOnly && liveBinder() != null) return
             output(application.getString(R.string.ms_wireless_discovery))
             val endpoint = findWirelessPort(source, network, allowed, onWirelessEnabled,
-                allowManualRestore = source == StartSource.MANUAL)
+                allowManualRestore = source == StartSource.MANUAL, preferSystemPort = attempt == 0)
             if (endpoint !in 1..65535) throw StartException(StartFailure.DISCOVERY_FAILED)
             output(application.getString(R.string.ms_connecting_port, endpoint))
             AdbClient("127.0.0.1", endpoint, key).use { client ->
@@ -359,8 +420,12 @@ internal object ServiceStartup {
     private suspend fun findWirelessPort(
         source: StartSource, network: Network?, allowed: () -> Boolean, onWirelessEnabled: () -> Unit,
         allowManualRestore: Boolean = false,
+        preferSystemPort: Boolean = false,
     ): Int = withContext(Dispatchers.Main.immediate) {
             if (!PairingStatus.isPaired()) throw StartException(StartFailure.PAIR_REQUIRED)
+            if (MonetSUSettings.getWirelessPort() == null && !LocalNetworkAccess.granted(application)) {
+                throw StartException(StartFailure.LOCAL_NETWORK_DENIED)
+            }
             val resolver = application.contentResolver
             if (Settings.Global.getInt(resolver, WIFI_DEBUGGING, 0) != 1) {
                 // Existing boot behavior is preserved; manual startup can restore
@@ -380,6 +445,11 @@ internal object ServiceStartup {
                 onWirelessEnabled()
             }
             MonetSUSettings.getWirelessPort()?.let { return@withContext it }
+            // A system-reported local TLS port is only a first candidate; the
+            // existing TLS handshake validates the key. Retrying uses mDNS.
+            if (preferSystemPort) EnvironmentUtils.getAdbTlsPort()?.let {
+                return@withContext it
+            }
             StartupJournal.record(Event.DISCOVER, source.name)
             try {
                 discoverWirelessPort(source, network, 12_000)

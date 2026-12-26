@@ -95,6 +95,13 @@ class AdbPairingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action != stopAction && !LocalNetworkAccess.granted(this)) {
+            stopSearch()
+            PairingStatus.update(PairingStatus.Phase.FAILED)
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
         val notification = when (intent?.action) {
             startAction -> {
                 onStart()

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi ཚ་གནས་མཉམ་སྤྱོད།</string>
+    <string name="ms_wifi_share_home_hint">མ་ལག་གི་ཚ་གནས་བརྒྱུད་མཐུད་ཟིན་པའི Wi-Fi མཉམ་སྤྱོད་བྱེད།</string>
+    <string name="ms_wifi_share_intro">མ་ལག་གིས་རྒྱབ་སྐྱོར་བྱེད་ན་ཁ་པར་འདིའི་ཚ་གནས་ལ་མཐུད་པའི་སྒྲིག་ཆས་ཀྱིས་ད་ལྟའི Wi-Fi དྲ་བ་སྤྱོད་ཐུབ།</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi དང་ཚ་གནས་དུས་གཅིག་ལ་སྤྱོད་པ།</string>
+    <string name="ms_wifi_share_supported">རྒྱབ་སྐྱོར་ཡོད།</string>
+    <string name="ms_wifi_share_unsupported">རྒྱབ་སྐྱོར་མེད།</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi མཐུད་སྦྲེལ།</string>
+    <string name="ms_wifi_share_connected">མཐུད་ཟིན།</string>
+    <string name="ms_wifi_share_disconnected">མཐུད་མེད།</string>
+    <string name="ms_wifi_share_hotspot">མ་ལག་གི Wi-Fi ཚ་གནས།</string>
+    <string name="ms_wifi_share_on">ཁ་ཕྱེ་ཡོད།</string>
+    <string name="ms_wifi_share_off">ཁ་བརྒྱབ་ཡོད།</string>
+    <string name="ms_wifi_share_mobile">སོར་བཞག SIM གི་འགུལ་སྐྱོད་གཞི་གྲངས།</string>
+    <string name="ms_wifi_share_notice">Android ཡིས་ཚ་གནས་ཀྱི་དྲ་བའི་ཁུངས་འདེམས། གཞི་གྲངས་ཀྱི་གླ་ཡོན་མི་འབྱུང་ཆེད་ཚ་གནས་མ་ཕྱེ་གོང་ SIM ཚང་མའི་འགུལ་སྐྱོད་གཞི་གྲངས་ལག་པས་སྒོ་རྒྱོབ། Wi-Fi ཆད་ན་ཚ་གནས་ཀྱང་སྒོ་རྒྱོབ། འདིས་ཚ་གནས་ཀྱི་དྲ་བའི་ཁུངས་དངོས་བདེན་དཔང་མི་བྱེད།</string>
+    <string name="ms_wifi_share_restricted">སྒྲིག་ཆས་སྲིད་བྱུས་ཀྱིས་དྲ་བ་མཉམ་སྤྱོད་ལ་ཚད་བཀག་བྱེད།</string>
+    <string name="ms_wifi_share_open_hotspot">ཚ་གནས་སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
+    <string name="ms_wifi_share_open_wifi">Wi-Fi སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
+    <string name="ms_wifi_share_open_data">འགུལ་སྐྱོད་གཞི་གྲངས་སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
+    <string name="ms_wifi_share_unknown">མི་ཤེས།</string>
+    <string name="ms_wifi_share_settings_unavailable">མ་ལག་སྒྲིག་སྟངས་ཁ་ཕྱེ་མི་ཐུབ།</string>
+</resources>

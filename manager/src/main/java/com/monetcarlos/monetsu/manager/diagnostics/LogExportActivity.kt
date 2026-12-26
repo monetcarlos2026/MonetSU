@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.manager.GlassDialogPanel
+import com.monetcarlos.monetsu.manager.FixedDialogLayout
 import com.monetcarlos.monetsu.manager.Action
 import com.monetcarlos.monetsu.manager.Label
 import com.monetcarlos.monetsu.manager.dialogEntrance
@@ -73,17 +74,20 @@ internal fun ClearLogDialog(onDismiss: () -> Unit, onClear: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         val entrance = rememberDialogEntrance()
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+            FixedDialogLayout(
+                padding = 18.dp, spacing = 12.dp,
+                header = {
+                    Label(stringResource(R.string.ms_clear_logs_title), 20, weight = FontWeight.SemiBold)
+                },
+                footer = {
+                    Action(stringResource(R.string.ms_clear_logs), Modifier.fillMaxWidth(), danger = true) {
+                        onDismiss()
+                        onClear()
+                    }
+                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = onDismiss)
+                },
             ) {
-                Label(stringResource(R.string.ms_clear_logs_title), 20, weight = FontWeight.SemiBold)
                 Label(stringResource(R.string.ms_clear_logs_detail), 15)
-                Action(stringResource(R.string.ms_clear_logs), Modifier.fillMaxWidth(), danger = true) {
-                    onDismiss()
-                    onClear()
-                }
-                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = onDismiss)
             }
         }
     }

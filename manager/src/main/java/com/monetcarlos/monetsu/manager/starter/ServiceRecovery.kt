@@ -66,7 +66,7 @@ internal object ServiceRecovery {
     fun bootNumber() = Settings.Global.getInt(application.contentResolver, Settings.Global.BOOT_COUNT, 0)
 
     fun isEnabled() = prefs.getBoolean(ENABLED, true)
-    fun isGuardEnabled() = prefs.getBoolean(GUARD_ENABLED, false)
+    fun isGuardEnabled() = prefs.getBoolean(GUARD_ENABLED, true)
 
     fun setGuardEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(GUARD_ENABLED, enabled).apply()

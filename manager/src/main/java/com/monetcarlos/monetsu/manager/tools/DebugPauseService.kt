@@ -225,6 +225,10 @@ class DebugPauseService : Service() {
         internal fun isPausingDeveloperOptions(context: Context): Boolean =
             pausingDeveloperOptions || pending(context, DEV)
 
+        internal fun isPausingUsb(context: Context): Boolean =
+            isPausingDeveloperOptions(context) || pending(context, USB) ||
+                activeModes.value.isNotEmpty()
+
         private fun preferences(context: Context) =
             context.createDeviceProtectedStorageContext().getSharedPreferences("debug_pause", Context.MODE_PRIVATE)
 

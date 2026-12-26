@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi हॉटस्पॉट शेयरिंग</string>
+    <string name="ms_wifi_share_home_hint">सिस्टम हॉटस्पॉट से जुड़े हुए Wi-Fi को साझा करें</string>
+    <string name="ms_wifi_share_intro">सिस्टम का समर्थन होने पर इस फ़ोन के हॉटस्पॉट से जुड़े उपकरण मौजूदा Wi-Fi नेटवर्क तक पहुँच सकते हैं</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi और हॉटस्पॉट एक साथ</string>
+    <string name="ms_wifi_share_supported">समर्थित</string>
+    <string name="ms_wifi_share_unsupported">समर्थित नहीं</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi कनेक्शन</string>
+    <string name="ms_wifi_share_connected">कनेक्ट है</string>
+    <string name="ms_wifi_share_disconnected">कनेक्ट नहीं है</string>
+    <string name="ms_wifi_share_hotspot">सिस्टम Wi-Fi हॉटस्पॉट</string>
+    <string name="ms_wifi_share_on">चालू</string>
+    <string name="ms_wifi_share_off">बंद</string>
+    <string name="ms_wifi_share_mobile">डिफ़ॉल्ट SIM का मोबाइल डेटा</string>
+    <string name="ms_wifi_share_notice">Android हॉटस्पॉट का अपस्ट्रीम नेटवर्क चुनता है। मोबाइल डेटा का शुल्क बचाने के लिए हॉटस्पॉट चालू करने से पहले सभी SIM का मोबाइल डेटा मैन्युअल रूप से बंद करें और Wi-Fi का कनेक्शन टूटने पर हॉटस्पॉट बंद करें। ये संकेतक हॉटस्पॉट के वास्तविक अपस्ट्रीम की पुष्टि नहीं करते</string>
+    <string name="ms_wifi_share_restricted">डिवाइस नीति टेदरिंग को प्रतिबंधित करती है</string>
+    <string name="ms_wifi_share_open_hotspot">हॉटस्पॉट सेटिंग खोलें</string>
+    <string name="ms_wifi_share_open_wifi">Wi-Fi सेटिंग खोलें</string>
+    <string name="ms_wifi_share_open_data">मोबाइल डेटा सेटिंग खोलें</string>
+    <string name="ms_wifi_share_unknown">अज्ञात</string>
+    <string name="ms_wifi_share_settings_unavailable">सिस्टम सेटिंग उपलब्ध नहीं हैं</string>
+</resources>

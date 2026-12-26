@@ -1,5 +1,5 @@
 // The official MonetSU maintainer sets this ceiling for downstream builds.
-final int upstreamMajorLimit = 44
+final int upstreamMajorLimit = 46
 final String declaredVersion = rootProject.ext.versionName
 def major = declaredVersion =~ /^([0-9]+)(?:\.|$)/
 

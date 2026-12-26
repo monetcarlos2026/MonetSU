@@ -78,11 +78,11 @@ MonetSU 保留 Shizuku 客户端所需的 Binder 接口、序列化类型、参�
 
 超级莫奈 2.2.23 起，配合 MonetSU 27.0.2 或更新版本可同时连接 MonetSU 和 Shizuku，并分别申请授权。只提供 Shizuku 接口的其他客户端建议只运行一个服务。客户端可以继续显示原有的服务名称。强制检查上游签名或系统运行时权限的客户端仍可能受限。
 
-首页状态卡显示 Android 版本、服务运行身份和兼容的 Shizuku API 版本。界面支持简体中文、繁體中文、བོད་སྐད།（藏语）、English、Türkçe、العربية、Bahasa Indonesia 和 Русский，也可跟随系统语言。
+首页状态卡显示 Android 版本、服务运行身份和兼容的 Shizuku API 版本。界面支持简体中文、繁體中文、བོད་སྐད།（藏语）、English、Türkçe、العربية、Bahasa Indonesia、Русский、日本語、한국어、ئۇيغۇرچە（维吾尔语）和 हिन्दी（印地语），也可跟随系统语言。
 
 ## 构建
 
-使用 JDK 21、Android SDK 36、Build Tools 36.0.0、NDK 29.0.14206865 和 CMake 3.31.6。设置 ANDROID_HOME 或本地 sdk.dir 后在仓库根目录运行以下命令。
+使用 JDK 21、Android SDK 36 和 37、Build Tools 36.0.0、NDK 29.0.14206865 和 CMake 3.31.6。设置 ANDROID_HOME 或本地 sdk.dir 后在仓库根目录运行以下命令。
 
 ```sh
 ./gradlew :manager:assembleRelease
@@ -108,6 +108,6 @@ MonetSU 由 MonetCarlos 维护，源码发布于 [MonetSU 官方 GitHub 仓库](
 ### 衍生版本与原作者署名
 
 - Fork、修改版、合并版和重新打包的版本须保留原作者名 **MonetCarlos** 与 [MonetSU 原仓库地址](https://github.com/monetcarlos2026/MonetSU)。请在衍生项目的 README 与适用的分发署名中保留这两项，并随分发保留相关的 [NOTICE](NOTICE) 内容。衍生项目可另列自己的维护者和仓库。
-- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `44.26.1224` 为例，比较的是第一个点前的主版本号 `44`。当前上限为 **44**，`44.x.x` 符合本项规则，`45.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)。
+- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `46.26.1227` 为例，比较的是第一个点前的主版本号 `46`。当前上限为 **46**，`46.x.x` 符合本项规则，`47.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)。
 
 提交到本仓库或使用 AI 工具合并、修改及打包时，请遵循 [AGENTS.md](AGENTS.md)。源码的许可条款见 [LICENSE](LICENSE) 和 [API 许可](api/LICENSE)。

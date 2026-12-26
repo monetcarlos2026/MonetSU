@@ -52,15 +52,20 @@ class RequestPermissionActivity : LocalizedActivity() {
                 setContent {
                     val entrance = rememberDialogEntrance()
                     GlassDialogPanel(Modifier.dialogEntrance(entrance), dialogWindow = window) {
-                        Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
-                            verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                            Label("MonetSU",15,accent(),FontWeight.SemiBold)
-                            Label(stringResource(R.string.ms_allow_request, name),21,weight=FontWeight.Bold,lines=3)
+                        FixedDialogLayout(
+                            padding = 20.dp, spacing = 12.dp,
+                            header = {
+                                Label("MonetSU",15,accent(),FontWeight.SemiBold)
+                                Label(stringResource(R.string.ms_allow_request, name),21,weight=FontWeight.Bold,lines=3)
+                            },
+                            footer = {
+                                Action(stringResource(R.string.ms_allow_always),Modifier.fillMaxWidth(),true) { identity.run { decide(true, false) } }
+                                Action(stringResource(R.string.ms_allow_once),Modifier.fillMaxWidth()) { identity.run { decide(true) } }
+                                Action(stringResource(R.string.ms_deny),Modifier.fillMaxWidth()) { decide(false) }
+                            },
+                        ) {
                             Label(ai.packageName,13,muted())
                             Label(stringResource(R.string.ms_allow_details, mode),15)
-                            Action(stringResource(R.string.ms_allow_always),Modifier.fillMaxWidth(),true) { identity.run { decide(true, false) } }
-                            Action(stringResource(R.string.ms_allow_once),Modifier.fillMaxWidth()) { identity.run { decide(true) } }
-                            Action(stringResource(R.string.ms_deny),Modifier.fillMaxWidth()) { decide(false) }
                         }
                     }
                 }

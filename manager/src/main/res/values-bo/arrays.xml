@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="night_mode">
+        <item>མཚན་མོའི་ཐབས་ལམ་སྒོ་རྒྱག</item>
+        <item>མཚན་མོའི་ཐབས་ལམ་ཁ་ཕྱེ།</item>
+        <item>མ་ལག་གི་རྗེས་སུ་འབྲང་།</item>
+    </string-array>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_oem_guide_xiaomi">الإعدادات ← التطبيقات ← التشغيل التلقائي في الخلفية. اسمح لـ MonetSU واختر «بلا قيود» في إعدادات البطارية إن توفرت</string>
+    <string name="ms_oem_guide_huawei">الإعدادات أو مدير الهاتف ← تشغيل التطبيقات. اختر الإدارة اليدوية لـ MonetSU واسمح بالتشغيل التلقائي والثانوي والعمل في الخلفية</string>
+    <string name="ms_oem_guide_oplus">الإعدادات ← التطبيقات ← التشغيل التلقائي، أو معلومات التطبيق ← استخدام البطارية. اسمح بالتشغيل التلقائي والعمل في الخلفية لـ MonetSU إن توفرت الخيارات</string>
+    <string name="ms_oem_guide_vivo">الإعدادات أو iManager ← إدارة التطبيقات ← التشغيل التلقائي. اسمح لـ MonetSU بالاستهلاك العالي في الخلفية إن توفر الخيار في إعدادات البطارية</string>
+    <string name="ms_oem_guide_samsung">الإعدادات ← البطارية ← حدود استخدام الخلفية. أضف MonetSU إلى التطبيقات التي لا تدخل وضع السكون تلقائيًا واختر «بلا قيود» في معلومات التطبيق ← البطارية إن توفر</string>
+    <string name="ms_oem_guide_asus">مدير الهاتف ← مدير التشغيل التلقائي. اسمح لـ MonetSU إن توفر الخيار</string>
+    <string name="ms_oem_guide_meizu">الأمان ← الأذونات ← التشغيل التلقائي أو إدارة البطارية. اسمح لـ MonetSU بالتشغيل التلقائي والعمل في الخلفية</string>
+    <string name="ms_oem_guide_transsion">Phone Master ← إدارة التطبيقات ← التشغيل التلقائي. اسمح لـ MonetSU إن توفر الخيار</string>
+    <string name="ms_oem_guide_fallback">صفحة الشركة المصنعة غير متاحة في هذا الإصدار. قد تختلف أسماء القوائم. امنح الأذونات يدويًا من إعدادات النظام أدناه؛ لن يغير MonetSU الأذونات تلقائيًا</string>
+    <string name="ms_oem_guide_open_settings">فتح إعدادات النظام</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_oem_guide_xiaomi">Setelan → Aplikasi → Mulai otomatis di latar belakang. Izinkan MonetSU dan pilih Tanpa batasan di setelan baterai jika tersedia</string>
+    <string name="ms_oem_guide_huawei">Setelan atau Pengelola Ponsel → Peluncuran aplikasi. Kelola MonetSU secara manual dan izinkan mulai otomatis, peluncuran sekunder, serta berjalan di latar belakang</string>
+    <string name="ms_oem_guide_oplus">Setelan → Aplikasi → Mulai otomatis, atau Info aplikasi → Penggunaan baterai. Izinkan MonetSU mulai otomatis dan berjalan di latar belakang jika tersedia</string>
+    <string name="ms_oem_guide_vivo">Setelan atau iManager → Pengelolaan aplikasi → Mulai otomatis. Izinkan MonetSU dan penggunaan daya tinggi di latar belakang jika tersedia</string>
+    <string name="ms_oem_guide_samsung">Setelan → Baterai → Batas penggunaan latar belakang. Tambahkan MonetSU ke aplikasi yang tidak pernah tidur otomatis dan pilih Tanpa batasan pada Info aplikasi → Baterai jika tersedia</string>
+    <string name="ms_oem_guide_asus">Mobile Manager → Pengelola mulai otomatis. Izinkan MonetSU jika tersedia</string>
+    <string name="ms_oem_guide_meizu">Keamanan → Izin → Mulai otomatis atau pengelolaan baterai. Izinkan MonetSU mulai otomatis dan berjalan di latar belakang</string>
+    <string name="ms_oem_guide_transsion">Phone Master → Pengelolaan aplikasi → Mulai otomatis. Izinkan MonetSU jika tersedia</string>
+    <string name="ms_oem_guide_fallback">Halaman pabrikan tidak dapat diakses pada versi sistem ini. Nama menu dapat berbeda. Berikan izin secara manual melalui setelan sistem di bawah; MonetSU tidak mengubahnya otomatis</string>
+    <string name="ms_oem_guide_open_settings">Buka setelan sistem</string>
+</resources>

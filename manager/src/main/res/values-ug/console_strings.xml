@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="ms_console_title">سىستېما خاتىرىلىرى</string>
+    <string name="ms_console_hint">پەقەت MonetSU ئەپى، قوزغىتىش ۋە مۇلازىمەت دىياگنوزى</string>
+    <string name="ms_console_disabled">ئالدى بىلەن تەڭشەكتە ئىجرا خاتىرىسىنى ئېچىڭ</string>
+    <string name="ms_console_info">ئۇچۇر</string>
+    <string name="ms_console_live">شۇئان</string>
+    <string name="ms_console_record">خاتىرىلەش</string>
+    <string name="ms_console_saved">ساقلانغان</string>
+    <string name="ms_console_search">خاتىرە ئىزدەش</string>
+    <string name="ms_console_share">ئورتاقلىشىش</string>
+    <string name="ms_console_snapshot">كۆرۈنۈشنى ساقلاش</string>
+    <string name="ms_console_record_hint">بۇ ئېكران كۆرۈنگەندە يېڭى ھادىسىلەرنى 5 مىنۇت ياكى ساقلاش چېكىگىچە خاتىرىلەيدۇ؛ توختىتىش شەخسىي كۆرۈنۈشنى ساقلايدۇ</string>
+    <string name="ms_console_count">%1$d خاتىرىلەنگەن ھادىسە</string>
+    <string name="ms_console_stop_save">توختىتىپ ساقلاش</string>
+    <string name="ms_console_start_record">خاتىرىلەشنى باشلاش</string>
+    <string name="ms_console_back_list">ساقلانغان خاتىرىلەرگە قايتىش</string>
+    <string name="ms_console_delete">كۆرۈنۈشنى ئۆچۈرۈش</string>
+    <string name="ms_console_saved_ok">كۆرۈنۈش ساقلىنىپ بولدى</string>
+    <string name="ms_console_source">مەنبە</string>
+    <string name="ms_console_level">دەرىجە</string>
+    <string name="ms_console_retention_short">ساقلاش مۇددىتى</string>
+</resources>

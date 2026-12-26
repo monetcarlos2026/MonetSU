@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_oem_guide_xiaomi">Settings → Apps → Background autostart. Allow MonetSU to start automatically and, if available, select No restrictions in its battery settings.</string>
+    <string name="ms_oem_guide_huawei">Settings or Phone Manager → App launch. Manage MonetSU manually and allow auto-launch, secondary launch and running in the background.</string>
+    <string name="ms_oem_guide_oplus">Settings → Apps → Auto launch, or App info → Battery usage. Allow MonetSU to launch automatically and run in the background if these options are available.</string>
+    <string name="ms_oem_guide_vivo">Settings or iManager → App management → Autostart. Allow MonetSU and permit high background power usage in its battery settings if available.</string>
+    <string name="ms_oem_guide_samsung">Settings → Battery → Background usage limits. Add MonetSU to Never auto sleeping apps, and choose Unrestricted in App info → Battery if available.</string>
+    <string name="ms_oem_guide_asus">Mobile Manager → Auto-start manager. Allow MonetSU to start automatically, if the option is available.</string>
+    <string name="ms_oem_guide_meizu">Security → Permissions → Auto-start or battery management. Allow MonetSU to start automatically and run in the background.</string>
+    <string name="ms_oem_guide_transsion">Phone Master → App management → Auto-start. Allow MonetSU if this option is available.</string>
+    <string name="ms_oem_guide_fallback">The manufacturer page is not accessible on this system version. Menu names may vary. Use the system settings below to grant permissions manually; MonetSU will not change them automatically.</string>
+    <string name="ms_oem_guide_open_settings">Open system settings</string>
+</resources>

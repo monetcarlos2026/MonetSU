@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">Yetkili yerel TCP bağlantı noktalarını bul</string>
+    <string name="ms_tcp_discover_start">Yerel bağlantı noktasını bul ve başlat</string>
+    <string name="ms_tcp_discovering">Yerel bağlantı noktaları denetleniyor…</string>
+    <string name="ms_tcp_discover_hint">Yalnızca bu cihazın bilinen bağlantı noktalarını mevcut ADB anahtarıyla denetle. LAN taraması, yeni dinleyici veya eşleştirme atlama yok</string>
+    <string name="ms_tcp_discover_none">Yetkili yerel TCP bağlantı noktası bulunamadı. Kablosuz eşleştirme veya mevcut yetkili bağlantıyı kullanın</string>
+    <string name="ms_tcp_persist">Kalıcı TCP (Root)</string>
+    <string name="ms_tcp_persist_hint">İsteğe bağlı: Root ile yetkili MonetSU TCP bağlantı noktasını yeniden başlatmalar boyunca açık tut. Varsayılan kapalıdır; ADB yetkisi atlanmaz</string>
+    <string name="ms_tcp_persist_recorded">Bağlantı noktası %1$d · son doğrulama başarılı</string>
+    <string name="ms_tcp_persist_pending">Bağlantı noktası %1$d · geri yükleme gerekebilir</string>
+    <string name="ms_tcp_persist_enable">Kalıcı TCP’yi aç</string>
+    <string name="ms_tcp_persist_disable">Kalıcı TCP ayarını geri yükle</string>
+    <string name="ms_tcp_persist_warning">Root, kimliği doğrulanmış TLS olmayan ADB bağlantı noktasını yeniden başlatmadan sonra açık tutar. LAN erişebilir; yalnızca güvenilir ağda kullanın ve MonetSU’yu kaldırmadan önce geri yükleyin</string>
+    <string name="ms_tcp_persist_disable_confirm">Önceki devre dışı kalıcı ayar geri yüklensin mi? Bu açılıştaki TCP dinleyicisini ayrıca kapatmanız gerekebilir</string>
+    <string name="ms_tcp_persist_owned_required">Önce MonetSU’nun oluşturduğu TCP bağlantı noktasını açıp doğrulayın</string>
+    <string name="ms_tcp_persist_root">Root yetkisi gerekiyor</string>
+    <string name="ms_tcp_persist_failed">Kalıcı TCP ayarı doğrulanamadı. Root ve cihaz ilkesini kontrol edin; bekleyen kayıt varsa geri yüklemeyi deneyin</string>
+    <string name="ms_tcp_persist_external">Harici bir kalıcı TCP ayarı var; değiştirilmedi</string>
+    <string name="ms_tcp_persist_disable_first">Bu bağlantı noktasını kapatmadan kalıcı TCP ayarını geri yükleyin</string>
+    <string name="ms_huawei_compat_title">Huawei uyumlu başlatma</string>
+    <string name="ms_huawei_compat_hint">Android uygulamalarını ve ADB\'yi desteklemeye devam eden Huawei cihazlarında (yerel HarmonyOS hariç) denemek için</string>
+    <string name="ms_huawei_compat_detail">Yalnızca bu uygulama için önceden yetkilendirilmiş yerel ADB hizmetine bağlanır. Bağlantı noktalarını kendiliğinden açmaz veya sistem güvenliğini aşmaz. Android ADB olmayan cihazlar desteklenmez</string>
+</resources>

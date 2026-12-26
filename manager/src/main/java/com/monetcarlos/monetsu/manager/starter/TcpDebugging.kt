@@ -10,6 +10,8 @@ import com.monetcarlos.monetsu.manager.adb.PreferenceAdbKeyStore
 import com.monetcarlos.monetsu.manager.application
 import com.monetcarlos.monetsu.manager.tools.DebugPauseService
 import com.monetcarlos.monetsu.manager.utils.UserHandleCompat
+import com.monetcarlos.monetsu.manager.utils.EnvironmentUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -20,8 +22,8 @@ import java.net.Socket
 import java.security.SecureRandom
 
 /**
- * Per-boot, explicitly requested legacy ADB transport. No daemon properties are
- * written directly; only authenticated ADB tcpip:/usb: transport services.
+ * Explicitly requested, authenticated legacy ADB transport. This object does
+ * not write daemon properties; Root-only persistence is handled separately.
  * A journal is recorded before sending tcpip so an interrupted action never
  * leaves a listener falsely labelled disabled.
  */
@@ -44,6 +46,60 @@ internal object TcpDebugging {
         it in 1024..65535 && boot() >= 0 && prefs.getInt(BOOT, -2) == boot()
     }
     fun selectedPort(): Int? = recordedPort()?.takeIf { prefs.getBoolean(VERIFIED, false) }
+    // A previous verified value is only a candidate, not a valid connection.
+    // Android may remove its listener at reboot. Never recreate it automatically.
+    fun rememberedPort(): Int? = prefs.getInt(PORT, -1).takeIf {
+        it in 1024..65535 && prefs.getBoolean(VERIFIED, false)
+    }
+
+    suspend fun reconnectRemembered(allowed: () -> Boolean): Boolean = ServiceStartup.withTcpChange {
+        safeContext()
+        val port = rememberedPort() ?: return@withTcpChange false
+        if (!allowed()) return@withTcpChange false
+        val previouslyOwned = owned() && recordedPort() == port
+        val persistentOwned = withContext(Dispatchers.IO) {
+            connectVerified(port).use { it.isOurPersistentPort(port) }
+        }
+        if (!allowed()) return@withTcpChange false
+        record(port, true, owned = previouslyOwned || persistentOwned)
+        true
+    }
+    /** Only known local ports are considered; no LAN or range scan, no new key enrollment. */
+    suspend fun discoverExisting(): Int? = ServiceStartup.withTcpChange {
+        safeContext()
+        val current = recordedPort()
+        val candidates = if (current != null) listOf(current) else
+            (EnvironmentUtils.getAdbTcpCandidatePorts() + listOfNotNull(
+                rememberedPort(), PersistentTcpDebugging.recordedPort(), configuredPort()
+            )).filter { it in 1024..65535 }.distinct().take(5)
+        val found = withContext(Dispatchers.IO) {
+            for (port in candidates) {
+                if (portClosed(port)) continue
+                try {
+                    val persisted = connectVerified(port).use { it.isOurPersistentPort(port) }
+                    return@withContext port to persisted
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    // Not an authenticated listener for our own key. Never enroll a key.
+                }
+            }
+            null
+        }
+        if (found != null) {
+            val (port, persistentOwned) = found
+            record(port, true, owned() && current == port || persistentOwned)
+        } else if (current != null) {
+            record(current, false)
+        }
+        found?.first
+    }
+
+    // Called under ServiceStartup's launch lock after a failed authenticated connection.
+    fun markUnavailable(port: Int) {
+        if (recordedPort() == port) record(port, false)
+    }
+
     fun owned(): Boolean = recordedPort() != null && prefs.getBoolean(OWNED, false)
     private fun record(port: Int, verified: Boolean, owned: Boolean = owned()) {
         check(prefs.edit().putInt(PORT, port).putInt(BOOT, boot()).putBoolean(VERIFIED, verified).putBoolean(OWNED, owned).commit())
@@ -75,9 +131,16 @@ internal object TcpDebugging {
         }
     }
 
+    private fun AdbClient.isOurPersistentPort(port: Int) =
+        PersistentTcpDebugging.recordedPort() == port &&
+            PersistentTcpDebugging.lastVerified() &&
+            readFixed("getprop persist.adb.tcp.port") == port.toString()
+
     private fun AdbClient.checkPort(port: Int) {
         checkSecureShell()
-        if (readFixed("getprop service.adb.tcp.port") != port.toString()) throw TcpFailure(R.string.ms_tcp_unverified)
+        val servicePort = readFixed("getprop service.adb.tcp.port").toIntOrNull()?.takeIf { it > 0 }
+        val persistentPort = readFixed("getprop persist.adb.tcp.port").toIntOrNull()?.takeIf { it > 0 }
+        if ((servicePort ?: persistentPort) != port) throw TcpFailure(R.string.ms_tcp_unverified)
     }
 
     private fun portClosed(port: Int): Boolean = try {
@@ -170,6 +233,7 @@ internal object TcpDebugging {
 
     /** Stop selecting TCP immediately, but retain the journal until closure is verified. */
     suspend fun deactivate() = ServiceStartup.withTcpChange {
+        if (PersistentTcpDebugging.recordedPort() != null) throw TcpFailure(R.string.ms_tcp_persist_disable_first)
         val port = recordedPort() ?: return@withTcpChange
         if (!owned()) {
             forget()

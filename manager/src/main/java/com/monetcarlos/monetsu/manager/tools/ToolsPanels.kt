@@ -2,6 +2,10 @@ package com.monetcarlos.monetsu.manager.tools
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Intent
+import com.monetcarlos.monetsu.manager.diagnostics.Diagnostics
+import com.monetcarlos.monetsu.manager.diagnostics.RuntimeLogsActivity
+import com.monetcarlos.monetsu.manager.shell.ShellTutorialActivity
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -28,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.Lifecycle
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
 import kotlinx.coroutines.CancellationException
@@ -44,6 +49,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     private val commands = mutableStateMapOf<TerminalMode, String>()
     private var modules by mutableStateOf(emptyList<AdbModuleStore.Module>())
     private var moduleId by mutableStateOf<String?>(null)
+    private var runningEntry: ModuleEntry? = null
+    private var policyRevision by mutableIntStateOf(0)
     private var busy by mutableStateOf(false)
     private var selectedModule by mutableStateOf<AdbModuleStore.Module?>(null)
 
@@ -56,6 +63,16 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
         val adb = terminalMode == TerminalMode.ADB
         val command = commands[terminalMode].orEmpty()
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Block {
+                Line(stringResource(R.string.ms_console_title), stringResource(R.string.ms_console_hint)) {
+                    if (Diagnostics.isLoggingEnabled()) context.startActivity(Intent(context, RuntimeLogsActivity::class.java))
+                    else showMessage(R.string.ms_console_disabled)
+                }
+                Rule()
+                Line(stringResource(R.string.ms_terminal), stringResource(R.string.ms_terminal_subtitle)) {
+                    context.startActivity(Intent(context, ShellTutorialActivity::class.java))
+                }
+            }
             SegmentedOptions(TerminalMode.entries, terminalMode, { it.label }) {
                 if (!terminal.active) {
                     terminalMode = it
@@ -124,6 +141,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 }
             }
         }
+        item { ModulePolicyPanel() }
         item {
             if (modules.isEmpty()) {
                 Block {
@@ -161,11 +179,123 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
         }
     }
 
+    private fun policyChanged() {
+        policyRevision++
+        if (moduleProcess.active && runningEntry?.let { !ModuleAccessPolicy.allows(it) } == true) moduleProcess.stop()
+    }
+
+    fun onBackground() {
+        if (!ModuleAccessPolicy.allowsBackground() && moduleProcess.active) moduleProcess.stop()
+    }
+
+    @Composable
+    private fun ModulePolicyPanel() {
+        // Revision keeps all policy rows and open module dialogs in sync.
+        val revision = policyRevision
+        val mode = remember(revision) { ModuleAccessPolicy.mode() }
+        var chooseMode by remember { mutableStateOf(false) }
+        var pendingMode by remember { mutableStateOf<ModuleAccessMode?>(null) }
+        var confirmDisableAction by remember { mutableStateOf(false) }
+
+        Block {
+            Line(stringResource(R.string.ms_module_access_mode), stringResource(mode.hint),
+                value = stringResource(mode.label)) { chooseMode = true }
+            if (mode == ModuleAccessMode.CUSTOM) {
+                ModuleEntry.entries.forEach { entry ->
+                    Rule()
+                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        val label = stringResource(if (entry == ModuleEntry.ACTION) R.string.ms_module_allow_action else R.string.ms_module_allow_service)
+                        Label(label, 17, modifier = Modifier.weight(1f))
+                        Switch(ModuleAccessPolicy.customAllowed(entry), label) { value ->
+                            val change = { ModuleAccessPolicy.setCustom(entry, value); policyChanged() }
+                            if (value) context.identity.run(action = change) else change()
+                        }
+                    }
+                }
+            }
+            if (mode == ModuleAccessMode.FULL) {
+                Rule()
+                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Label(stringResource(R.string.ms_module_background), 17)
+                        Label(stringResource(R.string.ms_module_background_hint), 13, muted())
+                    }
+                    Switch(ModuleAccessPolicy.backgroundPreference(), stringResource(R.string.ms_module_background)) { value ->
+                        val change = { ModuleAccessPolicy.setBackground(value); policyChanged() }
+                        if (value) context.identity.run(action = change) else change()
+                    }
+                }
+            }
+            Rule()
+            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Label(stringResource(R.string.ms_module_action_confirm), 17)
+                    Label(stringResource(R.string.ms_module_action_confirm_hint), 13, muted())
+                }
+                Switch(ModuleAccessPolicy.confirmAction(), stringResource(R.string.ms_module_action_confirm), optimistic = false) { value ->
+                    if (value) { ModuleAccessPolicy.setConfirmAction(true); policyChanged() }
+                    else confirmDisableAction = true
+                }
+            }
+        }
+        if (chooseMode) ModuleDialog(stringResource(R.string.ms_module_access_mode), { chooseMode = false }) {
+            ModuleAccessMode.entries.forEach { candidate ->
+                Line(stringResource(candidate.label), stringResource(candidate.hint),
+                    value = if (candidate == mode) stringResource(R.string.ms_module_mode_selected) else null) {
+                    if (candidate == ModuleAccessMode.SAFE) {
+                        ModuleAccessPolicy.setMode(candidate)
+                        policyChanged()
+                        chooseMode = false
+                    } else if (candidate != mode) {
+                        chooseMode = false
+                        pendingMode = candidate
+                    } else chooseMode = false
+                }
+            }
+        }
+        pendingMode?.let { candidate ->
+            ModuleDialog(stringResource(candidate.label), { pendingMode = null }) {
+                Label(stringResource(R.string.ms_module_risk), 15, muted())
+                Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
+                    context.identity.run {
+                        ModuleAccessPolicy.setMode(candidate)
+                        policyChanged()
+                        pendingMode = null
+                    }
+                }
+            }
+        }
+        if (confirmDisableAction) ModuleDialog(stringResource(R.string.ms_module_action_confirm), { confirmDisableAction = false }) {
+            Label(stringResource(R.string.ms_module_confirm_off_warning), 15, muted())
+            Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
+                context.identity.run {
+                    ModuleAccessPolicy.setConfirmAction(false)
+                    policyChanged()
+                    confirmDisableAction = false
+                }
+            }
+        }
+    }
+
+    private fun executeModule(module: AdbModuleStore.Module, entry: ModuleEntry, command: String) {
+        if (!ModuleAccessPolicy.allows(entry) || !context.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+            || context.isFinishing || context.isDestroyed) {
+            showMessage(R.string.ms_module_access_blocked)
+            return
+        }
+        if (moduleProcess.start(command)) {
+            moduleId = module.id
+            runningEntry = entry
+        } else showMessage(R.string.ms_tools_need_adb)
+    }
+
     @Composable
     fun ModuleDetails(shellAvailable: Boolean) {
         val module = selectedModule ?: return
         var remove by remember(module.id) { mutableStateOf(false) }
-        var script by remember(module.id) { mutableStateOf<String?>(null) }
+        var script by remember(module.id) { mutableStateOf<Pair<ModuleEntry, String>?>(null) }
+        val revision = policyRevision
+        val allowedEntries = remember(module, revision) { module.entries.filter(ModuleAccessPolicy::allows) }
         var codeFiles by remember(module.id) { mutableStateOf<List<String>?>(null) }
         var currentCode by remember(module.id) { mutableStateOf<Pair<String, String>?>(null) }
         val isRunning = moduleId == module.id && moduleProcess.active
@@ -188,12 +318,14 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             }
             script != null -> ModuleDialog(module.name, { script = null }) {
                 Label(stringResource(R.string.ms_tools_script_confirm), 14, muted())
-                ConsoleText(checkNotNull(script), 160)
+                val (entry, command) = checkNotNull(script)
+                Label(entry.path, 13, muted())
+                ConsoleText(command, 160)
                 Action(stringResource(R.string.ms_start), Modifier.fillMaxWidth(), primary = true) {
                     context.identity.run {
-                        val command = script ?: return@run
+                        val (selectedEntry, selectedCommand) = script ?: return@run
                         script = null
-                        if (moduleProcess.start(command)) moduleId = module.id else showMessage(R.string.ms_tools_need_adb)
+                        executeModule(module, selectedEntry, selectedCommand)
                     }
                 }
             }
@@ -225,9 +357,19 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 }
                 if (isRunning) {
                     Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true, click = moduleProcess::stop)
-                } else if (module.entry != null && shellAvailable && !busy && !moduleProcess.active) {
-                    Action(stringResource(R.string.ms_start), Modifier.fillMaxWidth(), primary = true) {
-                        changeModules { script = store.script(module) }
+                } else if (shellAvailable && !busy && !moduleProcess.active) {
+                    if (allowedEntries.isEmpty() && module.entries.isNotEmpty()) {
+                        Label(stringResource(R.string.ms_module_access_blocked), 14, muted())
+                    }
+                    allowedEntries.forEach { entry ->
+                        Action(stringResource(entry.label), Modifier.fillMaxWidth(), primary = true) {
+                            changeModules {
+                                val command = store.script(module, entry)
+                                if (!ModuleAccessPolicy.allows(entry)) showMessage(R.string.ms_module_access_blocked)
+                                else if (ModuleAccessPolicy.requiresConfirm(entry)) script = entry to command
+                                else context.identity.run { executeModule(module, entry, command) }
+                            }
+                        }
                     }
                 }
                 if (!isRunning && !busy) {
@@ -333,13 +475,16 @@ private fun ModuleDialog(title: String, dismiss: () -> Unit, content: @Composabl
     Dialog(onDismissRequest = dismiss) {
         val entrance = rememberDialogEntrance()
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+            FixedDialogLayout(
+                padding = 20.dp, spacing = 12.dp,
+                header = {
+                    Label(title, 20, weight = FontWeight.Bold)
+                },
+                footer = {
+                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = dismiss)
+                },
             ) {
-                Label(title, 20, weight = FontWeight.Bold)
                 content()
-                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = dismiss)
             }
         }
     }

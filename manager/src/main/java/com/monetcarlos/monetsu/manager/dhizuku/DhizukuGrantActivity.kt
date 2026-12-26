@@ -38,14 +38,20 @@ class DhizukuGrantActivity : LocalizedActivity() {
             filterTouchesWhenObscured = true
             setContent {
                 GlassDialogPanel(dialogWindow = window) {
-                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Label(stringResource(R.string.ms_allow_request, appLabel), 21, weight = FontWeight.Bold)
+                    FixedDialogLayout(
+                        padding = 20.dp, spacing = 12.dp,
+                        header = {
+                            Label(stringResource(R.string.ms_allow_request, appLabel), 21, weight = FontWeight.Bold)
+                        },
+                        footer = {
+                            Action(stringResource(R.string.ms_allow_once), Modifier.fillMaxWidth(), primary = true) {
+                                identity.run { finishRequest(true) }
+                            }
+                            Action(stringResource(R.string.ms_deny), Modifier.fillMaxWidth()) { finishRequest(false) }
+                        },
+                    ) {
                         Label(client.packageName, 13, muted())
                         Label(stringResource(R.string.ms_dhizuku_grant_hint), 15, muted())
-                        Action(stringResource(R.string.ms_allow_once), Modifier.fillMaxWidth(), primary = true) {
-                            identity.run { finishRequest(true) }
-                        }
-                        Action(stringResource(R.string.ms_deny), Modifier.fillMaxWidth()) { finishRequest(false) }
                     }
                 }
             }

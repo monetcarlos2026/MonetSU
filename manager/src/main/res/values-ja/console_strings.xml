@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">システムログ</string>
+    <string name="ms_console_hint">MonetSU アプリ、起動、およびサービスの診断ログのみ</string>
+    <string name="ms_console_disabled">まず設定で実行ログを有効にしてください</string>
+    <string name="ms_console_info">情報</string>
+    <string name="ms_console_live">リアルタイム</string>
+    <string name="ms_console_record">記録</string>
+    <string name="ms_console_saved">保存済み</string>
+    <string name="ms_console_search">ログを検索</string>
+    <string name="ms_console_share">共有</string>
+    <string name="ms_console_snapshot">スナップショットを保存</string>
+    <string name="ms_console_record_hint">この画面を表示中、新しいイベントを最長5分間または保存容量の上限まで記録します。停止するとプライベートなスナップショットを保存します</string>
+    <string name="ms_console_count">%1$d 件のイベントを記録済み</string>
+    <string name="ms_console_stop_save">停止して保存</string>
+    <string name="ms_console_start_record">記録を開始</string>
+    <string name="ms_console_back_list">保存済みのログに戻る</string>
+    <string name="ms_console_delete">スナップショットを削除</string>
+    <string name="ms_console_saved_ok">スナップショットを保存しました</string>
+    <string name="ms_console_source">ソース</string>
+    <string name="ms_console_level">レベル</string>
+    <string name="ms_console_retention_short">保存期間</string>
+</resources>

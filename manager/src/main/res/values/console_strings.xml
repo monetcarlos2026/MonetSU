@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">System logs</string>
+    <string name="ms_console_hint">MonetSU app, startup and service diagnostics only</string>
+    <string name="ms_console_disabled">Enable runtime logging in Settings first</string>
+    <string name="ms_console_info">Info</string>
+    <string name="ms_console_live">Live</string>
+    <string name="ms_console_record">Record</string>
+    <string name="ms_console_saved">Saved</string>
+    <string name="ms_console_search">Search logs</string>
+    <string name="ms_console_share">Share</string>
+    <string name="ms_console_snapshot">Save snapshot</string>
+    <string name="ms_console_record_hint">Records new events while this screen is visible, up to 5 minutes or the storage limit; stopping saves a private snapshot</string>
+    <string name="ms_console_count">%1$d recorded events</string>
+    <string name="ms_console_stop_save">Stop and save</string>
+    <string name="ms_console_start_record">Start recording</string>
+    <string name="ms_console_back_list">Back to saved logs</string>
+    <string name="ms_console_delete">Delete snapshot</string>
+    <string name="ms_console_saved_ok">Snapshot saved</string>
+    <string name="ms_console_source">Source</string>
+    <string name="ms_console_level">Level</string>
+    <string name="ms_console_retention_short">Retention</string>
+</resources>

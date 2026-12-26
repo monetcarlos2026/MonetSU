@@ -181,17 +181,46 @@ class AppControlsActivity : SubpageActivity() {
         Dialog(onDismissRequest = ::back) {
             val entrance = rememberDialogEntrance()
             GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        app.info.applicationInfo?.let { AppRowIcon(it, accent()) }
-                        Column(Modifier.weight(1f)) {
-                            Label(app.label, 20, weight = FontWeight.SemiBold)
-                            Label(pkg, 13, muted())
+                FixedDialogLayout(
+                    padding = 20.dp, spacing = 14.dp,
+                    header = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            app.info.applicationInfo?.let { AppRowIcon(it, accent()) }
+                            Column(Modifier.weight(1f)) {
+                                Label(app.label, 20, weight = FontWeight.SemiBold)
+                                Label(pkg, 13, muted())
+                            }
                         }
-                    }
+                    },
+                    footer = {
+                        if (editable && !busy) {
+                            if (chain == false) {
+                                Action(stringResource(R.string.ms_firewall_enable), Modifier.fillMaxWidth(), primary = true) {
+                                    identity.run { enableFirewall(pkg) }
+                                }
+                            } else if (chain == true && rule != null) {
+                                val action = if (rule) R.string.ms_firewall_allow else R.string.ms_firewall_block
+                                Action(stringResource(action), Modifier.fillMaxWidth(), primary = !rule, danger = rule) {
+                                    identity.run { changeFirewall(pkg) { command ->
+                                        val current = currentPackage(pkg)
+                                        check(canControlNetworking(current) &&
+                                            current.applicationInfo?.uid == app.info.applicationInfo?.uid &&
+                                            current.firstInstallTime == app.info.firstInstallTime)
+                                        check(command("get-package-networking-enabled $pkg") ==
+                                            "$pkg:${if (rule) "deny" else "allow"}")
+                                        command("set-package-networking-enabled $rule $pkg")
+                                        check(command("get-package-networking-enabled $pkg") ==
+                                            "$pkg:${if (rule) "allow" else "deny"}")
+                                    } }
+                                }
+                            }
+                        }
+                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = ::back)
+                    },
+                ) {
                     val status = when {
                         !editable -> R.string.ms_firewall_system_managed
                         busy -> R.string.ms_firewall_checking
@@ -202,29 +231,6 @@ class AppControlsActivity : SubpageActivity() {
                     }
                     Label(stringResource(status), 15, muted())
                     if (shared) Label(stringResource(R.string.ms_firewall_shared_uid), 13, muted())
-                    if (editable && !busy) {
-                        if (chain == false) {
-                            Action(stringResource(R.string.ms_firewall_enable), Modifier.fillMaxWidth(), primary = true) {
-                                identity.run { enableFirewall(pkg) }
-                            }
-                        } else if (chain == true && rule != null) {
-                            val action = if (rule) R.string.ms_firewall_allow else R.string.ms_firewall_block
-                            Action(stringResource(action), Modifier.fillMaxWidth(), primary = !rule, danger = rule) {
-                                identity.run { changeFirewall(pkg) { command ->
-                                    val current = currentPackage(pkg)
-                                    check(canControlNetworking(current) &&
-                                        current.applicationInfo?.uid == app.info.applicationInfo?.uid &&
-                                        current.firstInstallTime == app.info.firstInstallTime)
-                                    check(command("get-package-networking-enabled $pkg") ==
-                                        "$pkg:${if (rule) "deny" else "allow"}")
-                                    command("set-package-networking-enabled $rule $pkg")
-                                    check(command("get-package-networking-enabled $pkg") ==
-                                        "$pkg:${if (rule) "allow" else "deny"}")
-                                } }
-                            }
-                        }
-                    }
-                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = ::back)
                 }
             }
         }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">सिस्टम लॉग</string>
+    <string name="ms_console_hint">केवल MonetSU ऐप, प्रारंभ और सेवा के निदान</string>
+    <string name="ms_console_disabled">पहले सेटिंग में रनटाइम लॉगिंग चालू करें</string>
+    <string name="ms_console_info">जानकारी</string>
+    <string name="ms_console_live">लाइव</string>
+    <string name="ms_console_record">रिकॉर्ड करें</string>
+    <string name="ms_console_saved">सहेजे गए</string>
+    <string name="ms_console_search">लॉग खोजें</string>
+    <string name="ms_console_share">साझा करें</string>
+    <string name="ms_console_snapshot">स्नैपशॉट सहेजें</string>
+    <string name="ms_console_record_hint">यह स्क्रीन दिखाई देने पर नए इवेंट रिकॉर्ड करता है, अधिकतम 5 मिनट या स्टोरेज सीमा तक; रोकने पर निजी स्नैपशॉट सहेजता है</string>
+    <string name="ms_console_count">%1$d रिकॉर्ड किए गए इवेंट</string>
+    <string name="ms_console_stop_save">रोकें और सहेजें</string>
+    <string name="ms_console_start_record">रिकॉर्डिंग शुरू करें</string>
+    <string name="ms_console_back_list">सहेजे गए लॉग पर लौटें</string>
+    <string name="ms_console_delete">स्नैपशॉट हटाएँ</string>
+    <string name="ms_console_saved_ok">स्नैपशॉट सहेजा गया</string>
+    <string name="ms_console_source">स्रोत</string>
+    <string name="ms_console_level">स्तर</string>
+    <string name="ms_console_retention_short">अवधि</string>
+</resources>

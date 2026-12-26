@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">Log sistem</string>
+    <string name="ms_console_hint">Hanya diagnostik aplikasi, startup, dan layanan MonetSU</string>
+    <string name="ms_console_disabled">Aktifkan log runtime di Setelan terlebih dahulu</string>
+    <string name="ms_console_info">Info</string>
+    <string name="ms_console_live">Langsung</string>
+    <string name="ms_console_record">Rekam</string>
+    <string name="ms_console_saved">Tersimpan</string>
+    <string name="ms_console_search">Cari log</string>
+    <string name="ms_console_share">Bagikan</string>
+    <string name="ms_console_snapshot">Simpan cuplikan</string>
+    <string name="ms_console_record_hint">Merekam peristiwa baru selama layar ini terlihat, hingga 5 menit atau batas penyimpanan; berhenti akan menyimpan cuplikan privat</string>
+    <string name="ms_console_count">%1$d peristiwa direkam</string>
+    <string name="ms_console_stop_save">Hentikan dan simpan</string>
+    <string name="ms_console_start_record">Mulai merekam</string>
+    <string name="ms_console_back_list">Kembali ke log tersimpan</string>
+    <string name="ms_console_delete">Hapus cuplikan</string>
+    <string name="ms_console_saved_ok">Cuplikan disimpan</string>
+    <string name="ms_console_source">Sumber</string>
+    <string name="ms_console_level">Level</string>
+    <string name="ms_console_retention_short">Retensi</string>
+</resources>

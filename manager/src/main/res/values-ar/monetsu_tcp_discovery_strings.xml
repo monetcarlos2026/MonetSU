@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">اكتشاف منافذ TCP المحلية المصرح بها</string>
+    <string name="ms_tcp_discover_start">اكتشاف المنفذ المحلي والتشغيل</string>
+    <string name="ms_tcp_discovering">جارٍ فحص المنافذ المحلية المحتملة…</string>
+    <string name="ms_tcp_discover_hint">افحص فقط المنافذ المعروفة على هذا الجهاز باستخدام مفتاح ADB الحالي؛ دون مسح الشبكة أو فتح منفذ جديد أو تجاوز الاقتران</string>
+    <string name="ms_tcp_discover_none">لم يُعثر على منفذ TCP محلي مصرح به. استخدم الاقتران اللاسلكي أو اتصالًا مصرحًا به</string>
+    <string name="ms_tcp_persist">TCP دائم (Root)</string>
+    <string name="ms_tcp_persist_hint">اختياري: الحفاظ على منفذ TCP مصرح به لـ MonetSU بعد إعادة التشغيل عبر Root. معطل افتراضيًا ولا يتجاوز ترخيص ADB</string>
+    <string name="ms_tcp_persist_recorded">المنفذ %1$d · آخر تحقق ناجح</string>
+    <string name="ms_tcp_persist_pending">المنفذ %1$d · قد يلزم الاستعادة</string>
+    <string name="ms_tcp_persist_enable">تمكين TCP الدائم</string>
+    <string name="ms_tcp_persist_disable">استعادة إعداد TCP الدائم</string>
+    <string name="ms_tcp_persist_warning">سيُبقي Root منفذ ADB المصادق عليه وغير المشفر بـ TLS مفتوحًا بعد إعادة التشغيل. قد تصل إليه الشبكة المحلية؛ استخدم شبكة موثوقة فقط واستعد الإعداد قبل إلغاء تثبيت MonetSU</string>
+    <string name="ms_tcp_persist_disable_confirm">استعادة الإعداد الدائم السابق غير النشط؟ قد يلزم إغلاق منفذ TCP لدورة التشغيل الحالية بشكل منفصل</string>
+    <string name="ms_tcp_persist_owned_required">فعّل أولًا منفذ TCP أنشأه MonetSU وتحقق منه</string>
+    <string name="ms_tcp_persist_root">يلزم ترخيص Root</string>
+    <string name="ms_tcp_persist_failed">تعذر التحقق من إعداد TCP الدائم. تحقق من Root وسياسة الجهاز وأعد الاستعادة إذا بقي سجل معلق</string>
+    <string name="ms_tcp_persist_external">يوجد إعداد TCP دائم خارجي ولم يتغير</string>
+    <string name="ms_tcp_persist_disable_first">استعد إعداد TCP الدائم قبل إغلاق هذا المنفذ</string>
+    <string name="ms_huawei_compat_title">بدء متوافق مع Huawei</string>
+    <string name="ms_huawei_compat_hint">لتجربته على أجهزة Huawei التي ما زالت تدعم تطبيقات Android وADB (باستثناء HarmonyOS الأصلي)</string>
+    <string name="ms_huawei_compat_detail">يتصل فقط بخدمة ADB المحلية المصرح بها مسبقًا لهذا التطبيق. لا يفتح المنافذ تلقائيًا ولا يتجاوز حماية النظام. الأجهزة التي لا تدعم Android ADB غير مدعومة</string>
+</resources>

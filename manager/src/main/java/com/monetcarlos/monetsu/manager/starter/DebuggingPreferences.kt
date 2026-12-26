@@ -22,6 +22,7 @@ import com.monetcarlos.monetsu.manager.tools.DebugPauseService
 internal object DebuggingPreferences {
     const val REFRESH_ON_RESUME = "refresh_status_on_resume"
     const val RESTORE_WIRELESS = "restore_wireless_debugging"
+    const val USB_ON_MANUAL_START = "enable_usb_on_manual_start"
     const val DISABLE_USB_AT_BOOT = "disable_usb_debugging_at_boot"
     private const val WIFI_DEBUGGING = "adb_wifi_enabled"
     private const val LAST_USB_BOOT = "last_usb_debugging_boot"
@@ -35,6 +36,22 @@ internal object DebuggingPreferences {
         prefs.getBoolean(RESTORE_WIRELESS, false) && hasPermission(context) &&
             PairingStatus.isPaired() && !DebugPauseService.isPausingDeveloperOptions(context) &&
             Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+
+    // Never watch or re-enable USB after the user manually turns it off.
+    // Only apply at a successful user-initiated start; respect existing disable rules.
+    fun enableUsbAfterManualStart(context: Context) {
+        if (!prefs.getBoolean(USB_ON_MANUAL_START, false) ||
+            prefs.getBoolean(DISABLE_USB_AT_BOOT, false) ||
+            prefs.getBoolean(ServiceStartup.DISABLE_USB_AFTER_START, false) ||
+            !hasPermission(context) || DebugPauseService.isPausingUsb(context) ||
+            Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 1) return
+        runCatching {
+            if (Settings.Global.getInt(context.contentResolver, Settings.Global.ADB_ENABLED, 0) == 0 &&
+                !Settings.Global.putInt(context.contentResolver, Settings.Global.ADB_ENABLED, 1)) {
+                StartupJournal.record(Event.FAILED, "MANUAL / USB_DEBUGGING_PERMISSION")
+            }
+        }.onFailure { StartupJournal.record(Event.FAILED, "MANUAL / USB_DEBUGGING_PERMISSION") }
+    }
 
     fun disableUsbAfterReboot(context: Context) {
         if (!prefs.getBoolean(DISABLE_USB_AT_BOOT, false) || !hasPermission(context)) return

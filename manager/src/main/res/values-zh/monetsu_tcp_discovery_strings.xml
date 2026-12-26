@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">发现已授权本机 TCP 端口</string>
+    <string name="ms_tcp_discover_start">自动发现本机端口并启动</string>
+    <string name="ms_tcp_discovering">正在检查本机候选端口…</string>
+    <string name="ms_tcp_discover_hint">仅使用已有 ADB 密钥检查本机已知端口，不扫描局域网其他设备、不开放端口或跳过配对授权</string>
+    <string name="ms_tcp_discover_none">未发现已授权本机 TCP 端口，请先无线配对或使用已授权连接</string>
+    <string name="ms_tcp_persist">持久 TCP（Root）</string>
+    <string name="ms_tcp_persist_hint">可选功能：通过 Root 跨重启保留已验证的 MonetSU TCP 端口，默认关闭，不会绕过 ADB 授权</string>
+    <string name="ms_tcp_persist_recorded">端口 %1$d · 上次验证通过</string>
+    <string name="ms_tcp_persist_pending">端口 %1$d · 可能需要恢复</string>
+    <string name="ms_tcp_persist_enable">开启持久 TCP</string>
+    <string name="ms_tcp_persist_disable">恢复持久 TCP 设置</string>
+    <string name="ms_tcp_persist_warning">Root 将使此已授权的非 TLS ADB 端口重启后仍保持监听，局域网可能访问该端口，请仅在可信网络使用，并在卸载 MonetSU 前恢复设置</string>
+    <string name="ms_tcp_persist_disable_confirm">是否恢复之前未开启的持久设置？本次开机 TCP 端口可能仍需单独关闭</string>
+    <string name="ms_tcp_persist_owned_required">请先开启并验证 MonetSU 自己创建的 TCP 端口</string>
+    <string name="ms_tcp_persist_root">需要 Root 授权</string>
+    <string name="ms_tcp_persist_failed">无法验证持久 TCP 设置，请检查 Root 与设备策略；若存在待恢复记录请重试恢复</string>
+    <string name="ms_tcp_persist_external">存在其他方式配置的持久 TCP 设置，未修改</string>
+    <string name="ms_tcp_persist_disable_first">请先恢复持久 TCP 设置再关闭此端口</string>
+    <string name="ms_huawei_compat_title">华为兼容启动</string>
+    <string name="ms_huawei_compat_hint">主要供仍支持 Android 应用及 ADB 的华为设备（非纯血鸿蒙）尝试使用</string>
+    <string name="ms_huawei_compat_detail">仅连接本应用已获授权的本机 ADB 服务，不会自动开启端口或绕过系统安全限制。不支持 Android ADB 的设备无法使用</string>
+</resources>

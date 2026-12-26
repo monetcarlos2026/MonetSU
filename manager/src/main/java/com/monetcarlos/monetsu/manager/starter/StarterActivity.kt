@@ -4,6 +4,7 @@ package com.monetcarlos.monetsu.manager.starter
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.view.WindowManager
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
@@ -17,6 +18,9 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewModelScope
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.AppConstants.EXTRA
@@ -45,6 +49,20 @@ class StarterActivity : SubpageActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                try {
+                    viewModel.state.collect { state ->
+                        val keepOn = MonetSUSettings.getPreferences().getBoolean(KEEP_SCREEN_ON_START, false) &&
+                            !state.started && state.error == null
+                        if (keepOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
+                } finally {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+            }
+        }
 
         showSubpage {
             val state by viewModel.state.collectAsState()
@@ -85,6 +103,12 @@ class StarterActivity : SubpageActivity() {
                                     finish()
                                 }
                             }
+                            if (failure == R.string.ms_local_network_needed) {
+                                Action(stringResource(R.string.ms_local_network_request), Modifier.fillMaxWidth()) {
+                                    runCatching { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        android.net.Uri.fromParts("package", packageName, null))) }
+                                }
+                            }
                             if (failure in wirelessSettingsErrors) {
                                 Action(stringResource(R.string.ms_developer_options), Modifier.fillMaxWidth()) {
                                     runCatching {
@@ -121,8 +145,13 @@ class StarterActivity : SubpageActivity() {
         }
     }
 
-    companion object {
+    override fun onPause() {
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        super.onPause()
+    }
 
+    companion object {
+        const val KEEP_SCREEN_ON_START = "keep_screen_on_during_startup"
         const val EXTRA_IS_ROOT = "$EXTRA.IS_ROOT"
         const val EXTRA_OFFLINE = "$EXTRA.OFFLINE"
         const val EXTRA_REPLACE_RUNNING = "$EXTRA.REPLACE_RUNNING"

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">سجلات النظام</string>
+    <string name="ms_console_hint">تشخيص تطبيق MonetSU وبدء التشغيل والخدمة فقط</string>
+    <string name="ms_console_disabled">فعّل سجل التشغيل من الإعدادات أولاً</string>
+    <string name="ms_console_info">معلومات</string>
+    <string name="ms_console_live">مباشر</string>
+    <string name="ms_console_record">تسجيل</string>
+    <string name="ms_console_saved">محفوظ</string>
+    <string name="ms_console_search">البحث في السجلات</string>
+    <string name="ms_console_share">مشاركة</string>
+    <string name="ms_console_snapshot">حفظ لقطة</string>
+    <string name="ms_console_record_hint">تُسجَّل الأحداث الجديدة أثناء ظهور هذه الصفحة لمدة تصل إلى 5 دقائق أو حتى حد التخزين، وعند الإيقاف تُحفظ نسخة خاصة</string>
+    <string name="ms_console_count">عدد الأحداث المسجلة: %1$d</string>
+    <string name="ms_console_stop_save">إيقاف وحفظ</string>
+    <string name="ms_console_start_record">بدء التسجيل</string>
+    <string name="ms_console_back_list">العودة إلى السجلات المحفوظة</string>
+    <string name="ms_console_delete">حذف اللقطة</string>
+    <string name="ms_console_saved_ok">تم حفظ اللقطة</string>
+    <string name="ms_console_source">المصدر</string>
+    <string name="ms_console_level">المستوى</string>
+    <string name="ms_console_retention_short">الاحتفاظ</string>
+</resources>

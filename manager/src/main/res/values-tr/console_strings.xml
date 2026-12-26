@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">Sistem günlükleri</string>
+    <string name="ms_console_hint">Yalnızca MonetSU uygulama, başlatma ve hizmet günlükleri</string>
+    <string name="ms_console_disabled">Önce ayarlardan çalışma günlüğünü etkinleştirin</string>
+    <string name="ms_console_info">Bilgi</string>
+    <string name="ms_console_live">Canlı</string>
+    <string name="ms_console_record">Kayıt</string>
+    <string name="ms_console_saved">Kaydedilenler</string>
+    <string name="ms_console_search">Günlüklerde ara</string>
+    <string name="ms_console_share">Paylaş</string>
+    <string name="ms_console_snapshot">Anlık görüntüyü kaydet</string>
+    <string name="ms_console_record_hint">Bu ekran görünürken yeni olaylar en fazla 5 dakika veya depolama sınırına kadar kaydedilir; durdurulduğunda özel bir kopya saklanır</string>
+    <string name="ms_console_count">%1$d olay kaydedildi</string>
+    <string name="ms_console_stop_save">Durdur ve kaydet</string>
+    <string name="ms_console_start_record">Kaydı başlat</string>
+    <string name="ms_console_back_list">Kayıtlı günlüklere dön</string>
+    <string name="ms_console_delete">Anlık görüntüyü sil</string>
+    <string name="ms_console_saved_ok">Anlık görüntü kaydedildi</string>
+    <string name="ms_console_source">Kaynak</string>
+    <string name="ms_console_level">Düzey</string>
+    <string name="ms_console_retention_short">Saklama</string>
+</resources>

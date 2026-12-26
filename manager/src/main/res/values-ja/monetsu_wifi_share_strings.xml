@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi ホットスポット共有</string>
+    <string name="ms_wifi_share_home_hint">接続中の Wi-Fi をシステムのホットスポットで共有</string>
+    <string name="ms_wifi_share_intro">システムが対応していれば、この端末のホットスポットに接続した機器から現在の Wi-Fi ネットワークにアクセスできます</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi とホットスポットの同時利用</string>
+    <string name="ms_wifi_share_supported">対応</string>
+    <string name="ms_wifi_share_unsupported">非対応</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi 接続</string>
+    <string name="ms_wifi_share_connected">接続済み</string>
+    <string name="ms_wifi_share_disconnected">未接続</string>
+    <string name="ms_wifi_share_hotspot">システムの Wi-Fi ホットスポット</string>
+    <string name="ms_wifi_share_on">オン</string>
+    <string name="ms_wifi_share_off">オフ</string>
+    <string name="ms_wifi_share_mobile">既定の SIM のモバイルデータ</string>
+    <string name="ms_wifi_share_notice">ホットスポットの上流回線は Android が選択します。通信料を避けるには、開始前にすべての SIM のモバイルデータを手動でオフにし、Wi-Fi が切断された場合はホットスポットもオフにしてください。表示は実際の上流回線を確認するものではありません</string>
+    <string name="ms_wifi_share_restricted">デバイスのポリシーによりテザリングが制限されています</string>
+    <string name="ms_wifi_share_open_hotspot">ホットスポット設定を開く</string>
+    <string name="ms_wifi_share_open_wifi">Wi-Fi 設定を開く</string>
+    <string name="ms_wifi_share_open_data">モバイルデータ設定を開く</string>
+    <string name="ms_wifi_share_unknown">不明</string>
+    <string name="ms_wifi_share_settings_unavailable">システム設定を開けません</string>
+</resources>

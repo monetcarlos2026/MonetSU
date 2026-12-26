@@ -22,7 +22,11 @@ internal enum class AppLanguage(val tag: String, private val nativeName: String 
     TURKISH("tr", "Türkçe"),
     ARABIC("ar", "العربية"),
     INDONESIAN("id", "Bahasa Indonesia"),
-    RUSSIAN("ru", "Русский");
+    RUSSIAN("ru", "Русский"),
+    JAPANESE("ja", "日本語"),
+    KOREAN("ko", "한국어"),
+    UYGHUR("ug", "ئۇيغۇرچە"),
+    HINDI("hi", "हिन्दी");
 
     fun displayName(systemLabel: String): String = nativeName.ifEmpty { systemLabel }
 

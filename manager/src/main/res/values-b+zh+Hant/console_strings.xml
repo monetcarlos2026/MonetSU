@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">系統日誌</string>
+    <string name="ms_console_hint">僅顯示 MonetSU 應用程式、啟動與服務診斷日誌</string>
+    <string name="ms_console_disabled">請先在設定中開啟即時執行日誌</string>
+    <string name="ms_console_info">資訊</string>
+    <string name="ms_console_live">即時</string>
+    <string name="ms_console_record">錄製</string>
+    <string name="ms_console_saved">已儲存</string>
+    <string name="ms_console_search">搜尋日誌</string>
+    <string name="ms_console_share">分享</string>
+    <string name="ms_console_snapshot">儲存快照</string>
+    <string name="ms_console_record_hint">僅在此頁面可見時錄製新日誌，最長 5 分鐘或達到容量上限；停止時儲存至應用程式私人目錄</string>
+    <string name="ms_console_count">已錄製 %1$d 條日誌</string>
+    <string name="ms_console_stop_save">停止並儲存</string>
+    <string name="ms_console_start_record">開始錄製</string>
+    <string name="ms_console_back_list">返回已儲存日誌</string>
+    <string name="ms_console_delete">刪除快照</string>
+    <string name="ms_console_saved_ok">快照已儲存</string>
+    <string name="ms_console_source">來源</string>
+    <string name="ms_console_level">層級</string>
+    <string name="ms_console_retention_short">保留期限</string>
+</resources>

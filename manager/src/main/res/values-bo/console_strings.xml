@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">མ་ལག་དྲན་ཐོ</string>
+    <string name="ms_console_hint">MonetSU ཉེར་སྤྱོད་དང་འགོ་འཛུགས། ཞབས་ཞུའི་དྲན་ཐོ་ཁོ་ན།</string>
+    <string name="ms_console_disabled">སྒྲིག་འགོད་ནས་དྲན་ཐོ་སྔོན་ལ་སྤྱོད་འགོ་ཚུགས།</string>
+    <string name="ms_console_info">ཆ་འཕྲིན</string>
+    <string name="ms_console_live">ཐད་གཏོང</string>
+    <string name="ms_console_record">ཟིན་ཐོ</string>
+    <string name="ms_console_saved">ཉར་ཚགས</string>
+    <string name="ms_console_search">དྲན་ཐོ་འཚོལ</string>
+    <string name="ms_console_share">མཉམ་སྤྱོད</string>
+    <string name="ms_console_snapshot">པར་རིས་ཉར་ཚགས</string>
+    <string name="ms_console_record_hint">ཤོག་ངོས་འདི་སྟོན་སྐབས་དྲན་ཐོ་གསར་པ་སྐར་མ་ 5 ཡང་ན་ཉར་ཚགས་ཚད་བར་ཟིན་ཐོ་འགོད། མཚམས་བཞག་ན་སྒེར་གྱི་ཟིན་ཐོ་ཉར་ཚགས་བྱེད།</string>
+    <string name="ms_console_count">ཟིན་ཐོ་ %1$d བཀོད་ཡོད</string>
+    <string name="ms_console_stop_save">མཚམས་བཞག་ནས་ཉར་ཚགས</string>
+    <string name="ms_console_start_record">ཟིན་ཐོ་འགོ་འཛུགས</string>
+    <string name="ms_console_back_list">ཉར་ཚགས་དྲན་ཐོར་ལོག</string>
+    <string name="ms_console_delete">པར་རིས་སུབ</string>
+    <string name="ms_console_saved_ok">པར་རིས་ཉར་ཚགས་བྱས</string>
+    <string name="ms_console_source">འབྱུང་ཁུངས།</string>
+    <string name="ms_console_level">རིམ་པ།</string>
+    <string name="ms_console_retention_short">ཉར་ཚགས།</string>
+</resources>

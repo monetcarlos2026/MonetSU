@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">Deteksi port TCP lokal terotorisasi</string>
+    <string name="ms_tcp_discover_start">Deteksi port lokal dan mulai</string>
+    <string name="ms_tcp_discovering">Memeriksa kandidat port lokal…</string>
+    <string name="ms_tcp_discover_hint">Periksa hanya port yang diketahui pada perangkat ini dengan kunci ADB yang ada; tanpa pemindaian LAN, listener baru, atau melewati penyandingan</string>
+    <string name="ms_tcp_discover_none">Port TCP lokal terotorisasi tidak ditemukan. Gunakan penyandingan nirkabel atau koneksi terotorisasi</string>
+    <string name="ms_tcp_persist">TCP persisten (Root)</string>
+    <string name="ms_tcp_persist_hint">Opsional: pertahankan port TCP MonetSU terautentikasi setelah reboot melalui Root. Nonaktif secara default; tidak melewati otorisasi ADB</string>
+    <string name="ms_tcp_persist_recorded">Port %1$d · terakhir terverifikasi</string>
+    <string name="ms_tcp_persist_pending">Port %1$d · mungkin perlu pemulihan</string>
+    <string name="ms_tcp_persist_enable">Aktifkan TCP persisten</string>
+    <string name="ms_tcp_persist_disable">Pulihkan pengaturan TCP persisten</string>
+    <string name="ms_tcp_persist_warning">Root akan menjaga port ADB non-TLS terautentikasi ini tetap terbuka setelah reboot. LAN mungkin dapat mengaksesnya; gunakan hanya jaringan tepercaya dan pulihkan pengaturan sebelum menghapus MonetSU</string>
+    <string name="ms_tcp_persist_disable_confirm">Pulihkan pengaturan persisten sebelumnya yang tidak aktif? Listener TCP pada sesi boot ini mungkin tetap harus ditutup terpisah</string>
+    <string name="ms_tcp_persist_owned_required">Aktifkan dan verifikasi terlebih dahulu port TCP yang dibuat MonetSU</string>
+    <string name="ms_tcp_persist_root">Otorisasi Root diperlukan</string>
+    <string name="ms_tcp_persist_failed">Pengaturan TCP persisten tidak dapat diverifikasi. Periksa Root dan kebijakan perangkat; coba pulihkan jika catatan tertunda masih ada</string>
+    <string name="ms_tcp_persist_external">Ada pengaturan TCP persisten eksternal; tidak diubah</string>
+    <string name="ms_tcp_persist_disable_first">Pulihkan pengaturan TCP persisten sebelum menutup port ini</string>
+    <string name="ms_huawei_compat_title">Startup kompatibilitas Huawei</string>
+    <string name="ms_huawei_compat_hint">Untuk dicoba pada perangkat Huawei yang masih mendukung aplikasi Android dan ADB (bukan HarmonyOS native)</string>
+    <string name="ms_huawei_compat_detail">Hanya terhubung ke layanan ADB lokal yang telah diotorisasi untuk aplikasi ini. Tidak membuka port secara otomatis atau melewati keamanan sistem. Perangkat tanpa Android ADB tidak didukung</string>
+</resources>

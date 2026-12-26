@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
 import android.os.Parcel
+import android.os.PowerManager
 import android.os.Process
 import android.os.UserHandle
 import android.provider.Settings
@@ -60,6 +61,7 @@ import com.monetcarlos.monetsu.manager.adb.*
 import com.monetcarlos.monetsu.manager.tools.SHELL_UID
 import com.monetcarlos.monetsu.manager.tools.ToolsPanels
 import com.monetcarlos.monetsu.manager.tools.SystemToolsActivity
+import com.monetcarlos.monetsu.manager.tools.WifiShareActivity
 import com.monetcarlos.monetsu.manager.authorization.AuthorizationManager
 import com.monetcarlos.monetsu.manager.authorization.AppAuthorizationDiagnostics
 import com.monetcarlos.monetsu.manager.authorization.AppPermission
@@ -168,6 +170,7 @@ private enum class Sheet(@StringRes val title: Int) {
     ROOT(R.string.ms_root_start),
     WIRELESS_PORT(R.string.ms_wireless_port),
     STARTUP_OPTIONS(R.string.ms_start_methods),
+    HUAWEI_COMPAT(R.string.ms_huawei_compat_title),
     ABOUT(R.string.ms_about),
     LICENSES(R.string.ms_licenses),
     APP_STATUS_FILTER(R.string.ms_app_status_filter),
@@ -215,7 +218,15 @@ class MainActivity : LocalizedActivity() {
     private var firstInstalledAt = 0L
     private var cacheUsage by mutableStateOf<AppCache.Scan?>(null)
     private var cacheClearing by mutableStateOf(false)
-    private val tools by lazy { ToolsPanels(this, lifecycleScope) }
+    private val toolsDelegate = lazy { ToolsPanels(this, lifecycleScope) }
+    private val tools by toolsDelegate
+    private var localNetworkGranted by mutableStateOf(false)
+    private var localNetworkPromptInFlight = false
+    private val requestLocalNetwork = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        localNetworkPromptInFlight = false
+        localNetworkGranted = LocalNetworkAccess.granted(this)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) requestDefaultNotificationPermissionOnce()
+    }
     private val requestStopNotifications =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) ServiceStatusNotification.syncFromForeground(this)
@@ -280,6 +291,9 @@ class MainActivity : LocalizedActivity() {
     private var refreshJob:Job? = null
     private var initialResume = true
     private var debugSettingsAllowed by mutableStateOf(false)
+    private var batteryExempt by mutableStateOf(false)
+    private var tcpReadyPort by mutableStateOf<Int?>(null)
+    private var discoveringTcp by mutableStateOf(false)
     private val connected = MonetSU.OnBinderReceivedListener {
         RuntimeLog.add("Service connected")
         reload()
@@ -464,8 +478,11 @@ class MainActivity : LocalizedActivity() {
         hdr.applyPreferences()
         applyRecentsPreference()
         ServiceStatusNotification.syncFromForeground(this)
-        requestDefaultNotificationPermissionOnce()
+        localNetworkGranted = LocalNetworkAccess.granted(this)
+        if (!requestLocalNetworkOnce()) requestDefaultNotificationPermissionOnce()
         debugSettingsAllowed = DebuggingPreferences.hasPermission(this)
+        batteryExempt = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+        tcpReadyPort = TcpDebugging.selectedPort()
         DebuggingPreferences.sync(this)
         if (initialResume || MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.REFRESH_ON_RESUME, true)) {
             reload()
@@ -473,6 +490,37 @@ class MainActivity : LocalizedActivity() {
         initialResume = false
         checkForUpdate(manual = false)
     }
+    private fun requestLocalNetworkOnce(): Boolean {
+        if (localNetworkPromptInFlight) return true
+        if (!LocalNetworkAccess.required(this) || LocalNetworkAccess.granted(this)) return false
+        val prefs = MonetSUSettings.getPreferences()
+        if (prefs.getBoolean(LocalNetworkAccess.REQUESTED, false)) return false
+        return promptLocalNetwork()
+    }
+
+    private fun promptLocalNetwork(): Boolean {
+        if (localNetworkPromptInFlight) return true
+        if (!LocalNetworkAccess.required(this) || LocalNetworkAccess.granted(this)) return false
+        val prefs = MonetSUSettings.getPreferences()
+        localNetworkPromptInFlight = true
+        return runCatching {
+            prefs.edit().putBoolean(LocalNetworkAccess.REQUESTED, true).apply()
+            requestLocalNetwork.launch(LocalNetworkAccess.PERMISSION)
+            true
+        }.getOrElse {
+            localNetworkPromptInFlight = false
+            false
+        }
+    }
+
+    private fun manageLocalNetworkPermission() {
+        if (LocalNetworkAccess.granted(this) ||
+            (MonetSUSettings.getPreferences().getBoolean(LocalNetworkAccess.REQUESTED, false) &&
+                !shouldShowRequestPermissionRationale(LocalNetworkAccess.PERMISSION))) {
+            openAppSettings()
+        } else if (!promptLocalNetwork()) openAppSettings()
+    }
+
     // Defaults do not grant Android's notification permission. Ask once for
     // the newly default-enabled features; preserve explicit user preferences.
     private fun requestDefaultNotificationPermissionOnce() {
@@ -493,7 +541,7 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
-    override fun onStop() { hdr.stop(); super.onStop() }
+    override fun onStop() { if (toolsDelegate.isInitialized()) tools.onBackground(); hdr.stop(); super.onStop() }
     override fun onDestroy() {
         detailPage?.back?.dispose()
         MonetSUSettings.getPreferences().unregisterOnSharedPreferenceChangeListener(iconPreferenceListener)
@@ -688,6 +736,10 @@ class MainActivity : LocalizedActivity() {
                     ComputerAndRoot()
                     Rule()
                 }
+                Line(stringResource(R.string.ms_wifi_share_title), stringResource(R.string.ms_wifi_share_home_hint)) {
+                    startActivity(Intent(this@MainActivity, WifiShareActivity::class.java))
+                }
+                Rule()
                 Line(stringResource(R.string.ms_terminal),stringResource(R.string.ms_terminal_subtitle)) { startActivity(Intent(this@MainActivity,ShellTutorialActivity::class.java)) }
                 Rule()
                 Line(stringResource(R.string.ms_super_tools),if(hasSuperMonet) stringResource(R.string.ms_open_super) else stringResource(R.string.ms_download_super), click = ::openSuperMonet)
@@ -889,6 +941,12 @@ class MainActivity : LocalizedActivity() {
             Action(stringResource(action), Modifier.weight(1f), true) {
                 if (!serviceRunning && tcpPort == null && OfflineAccess.canStart()) launchOfflineStarter()
                 else launchWirelessStarter(replaceRunning = serviceRunning)
+            }
+        }
+        if (!serviceRunning && !offlineReady && tcpPort == null) {
+            if (discoveringTcp) Label(stringResource(R.string.ms_tcp_discovering), 14, muted())
+            else Action(stringResource(R.string.ms_tcp_discover_start), Modifier.fillMaxWidth()) {
+                discoverTcpAndStart()
             }
         }
         if (offlineReady) {
@@ -1430,7 +1488,7 @@ class MainActivity : LocalizedActivity() {
     private fun applyRecentsPreference() {
         val exclude = MonetSUSettings.getPreferences().getBoolean(MonetSUSettings.HIDE_FROM_RECENTS, false)
         getSystemService(ActivityManager::class.java).appTasks.firstOrNull { task ->
-            runCatching { task.taskInfo.taskId == taskId }.getOrDefault(false)
+            runCatching { task.taskInfo?.taskId == taskId }.getOrDefault(false)
         }?.let { task -> runCatching { task.setExcludeFromRecents(exclude) } }
     }
 
@@ -1476,45 +1534,72 @@ class MainActivity : LocalizedActivity() {
         var recovery by remember { mutableStateOf(ServiceRecovery.isEnabled()) }
         var offline by remember { mutableStateOf(OfflineAccess.isEnabled()) }
         var guard by remember { mutableStateOf(ServiceRecovery.isGuardEnabled()) }
-        Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
-            Block {
+
+        var query by remember { mutableStateOf("") }
+        val currentCacheLabel = cacheSizeLabel()
+        val groups = mutableListOf<SettingsSearchGroup>()
+        fun group(standalone: Boolean = false, build: MutableList<SettingsSearchEntry>.() -> Unit) {
+            groups += SettingsSearchGroup(mutableListOf<SettingsSearchEntry>().apply(build), standalone)
+        }
+        fun MutableList<SettingsSearchEntry>.setting(
+            @StringRes vararg labels: Int,
+            extra: String = "",
+            content: @Composable () -> Unit,
+        ) {
+            add(SettingsSearchEntry(labels.first(), labels.map { getString(it) } + extra, content))
+        }
+        val terms = query.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        group {
+            setting(R.string.ms_shake_guide, R.string.ms_shake_guide_hint) {
                 PreferenceFlag(SHAKE_GUIDE_KEY, false, R.string.ms_shake_guide, R.string.ms_shake_guide_hint)
             }
-            Block {
+        }
+        group {
+            setting(R.string.ms_appearance, R.string.ms_settings_appearance_hint, extra = getString(appearance.label)) {
                 Line(stringResource(R.string.ms_appearance), stringResource(R.string.ms_settings_appearance_hint),
                     value = stringResource(appearance.label)) { openSheet(Sheet.APPEARANCE) }
-                Rule()
+            }
+            setting(R.string.ms_accent_color, R.string.ms_accent_hint, extra = AccentPreference.hex ?: getString(R.string.ms_accent_default)) {
                 Line(stringResource(R.string.ms_accent_color), stringResource(R.string.ms_accent_hint),
                     value = AccentPreference.hex ?: stringResource(R.string.ms_accent_default)) {
                     openSheet(Sheet.ACCENT_COLOR)
                 }
-                Rule()
+            }
+            setting(R.string.ms_app_icon, R.string.ms_settings_app_icon_hint, extra = getString(iconStyle.label)) {
                 Line(stringResource(R.string.ms_app_icon), stringResource(R.string.ms_settings_app_icon_hint),
                     value = stringResource(iconStyle.label)) { openSheet(Sheet.APP_ICON) }
-                Rule()
+            }
+            setting(R.string.ms_dock_tabs, R.string.ms_settings_dock_tabs_hint) {
                 Line(stringResource(R.string.ms_dock_tabs), stringResource(R.string.ms_settings_dock_tabs_hint)) {
                     openSheet(Sheet.DOCK_TABS)
                 }
-                Rule()
+            }
+            setting(R.string.ms_language, R.string.ms_settings_language_hint, extra = AppLanguage.current(this@MainActivity).displayName(getString(R.string.ms_follow_system))) {
                 val language = AppLanguage.current(this@MainActivity)
                 Line(stringResource(R.string.ms_language), stringResource(R.string.ms_settings_language_hint),
                     value = language.displayName(stringResource(R.string.ms_follow_system))) {
                     openSheet(Sheet.LANGUAGE)
                 }
-                Rule()
+            }
+            setting(R.string.ms_gender_personalization, R.string.ms_settings_gender_hint, extra = getString(serviceSubjectGender.label)) {
                 Line(stringResource(R.string.ms_gender_personalization), stringResource(R.string.ms_settings_gender_hint),
                     value = stringResource(serviceSubjectGender.label)) {
                     openSheet(Sheet.SERVICE_SUBJECT_GENDER)
                 }
             }
-            Block {
+        }
+        group {
+            setting(R.string.ms_security, R.string.ms_security_hint) {
                 Line(stringResource(R.string.ms_security), stringResource(R.string.ms_security_hint)) {
                     startActivity(Intent(this@MainActivity, SecurityActivity::class.java))
                 }
             }
-            Block {
+        }
+        group {
+            setting(R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint) {
                 PreferenceFlag(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true, R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint, hdr::applyPreferences)
-                Rule()
+            }
+            setting(R.string.ms_hdr_options, R.string.ms_hdr_options_hint) {
                 PreferenceFlag(MonetSUSettings.HDR_OPTION_BACKGROUNDS, MonetSUSettings.DEFAULT_HDR_OPTION_BACKGROUNDS,
                     R.string.ms_hdr_options, R.string.ms_hdr_options_hint, hdr::applyPreferences)
                 if (!hdr.supported()) {
@@ -1522,48 +1607,102 @@ class MainActivity : LocalizedActivity() {
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                 }
             }
-            Block {
+        }
+        group {
+            setting(R.string.ms_adb_activation, R.string.ms_adb_activation_hint) {
                 Line(stringResource(R.string.ms_adb_activation), stringResource(R.string.ms_adb_activation_hint)) {
                     openSheet(Sheet.ADB_ACTIVATION)
                 }
-                Rule()
+            }
+            setting(R.string.ms_device_owner, R.string.ms_device_owner_hint) {
                 Line(stringResource(R.string.ms_device_owner), stringResource(R.string.ms_device_owner_hint)) {
                     startActivity(Intent(this@MainActivity, DeviceOwnerActivity::class.java))
                 }
-                Rule()
+            }
+            setting(R.string.ms_runtime_permissions, R.string.ms_runtime_permissions_hint) {
                 Line(stringResource(R.string.ms_runtime_permissions), stringResource(R.string.ms_runtime_permissions_hint)) {
                     startActivity(Intent(this@MainActivity, AppControlsActivity::class.java))
                 }
-                Rule()
+            }
+            setting(R.string.ms_system_tools, R.string.ms_system_tools_hint) {
                 Line(stringResource(R.string.ms_system_tools), stringResource(R.string.ms_system_tools_hint)) {
                     startActivity(Intent(this@MainActivity, SystemToolsActivity::class.java))
                 }
-                Rule()
+            }
+            setting(R.string.ms_firewall, R.string.ms_firewall_hint) {
                 Line(stringResource(R.string.ms_firewall), stringResource(R.string.ms_firewall_hint)) {
                     startActivity(Intent(this@MainActivity, AppControlsActivity::class.java)
                         .putExtra(AppControlsActivity.EXTRA_FIREWALL, true))
                 }
-                Rule()
+            }
+            setting(R.string.ms_automation, R.string.ms_automation_home_hint) {
                 Line(stringResource(R.string.ms_automation), stringResource(R.string.ms_automation_home_hint)) {
                     startActivity(Intent(this@MainActivity, AutomationActivity::class.java))
                 }
-                Rule()
+            }
+            setting(R.string.ms_accessibility_mode, R.string.ms_accessibility_mode_description) {
                 Line(stringResource(R.string.ms_accessibility_mode),
                     stringResource(R.string.ms_accessibility_mode_description), click = ::openAccessibilityMode)
-                Rule()
+            }
+            setting(R.string.ms_accessibility_manager, R.string.ms_accessibility_hint) {
                 Line(stringResource(R.string.ms_accessibility_manager), stringResource(R.string.ms_accessibility_hint)) {
                     startActivity(Intent(this@MainActivity, AccessibilityManagerActivity::class.java))
                 }
-                Rule()
+            }
+            setting(R.string.ms_compat_plugins, R.string.ms_compat_plugins_hint) {
                 Line(stringResource(R.string.ms_compat_plugins), stringResource(R.string.ms_compat_plugins_hint),
                     click = ::openShizukuCompat)
             }
-            Block {
+        }
+        group {
+            if (LocalNetworkAccess.required(this@MainActivity)) {
+                setting(R.string.ms_local_network_permission, R.string.ms_local_network_granted, R.string.ms_local_network_needed) {
+                    Line(stringResource(R.string.ms_local_network_permission),
+                        stringResource(if (localNetworkGranted) R.string.ms_local_network_granted else R.string.ms_local_network_needed),
+                        click = ::manageLocalNetworkPermission)
+                }
+            }
+            setting(R.string.ms_wireless_start, R.string.ms_wireless_hint) {
+                Line(stringResource(R.string.ms_wireless_start), stringResource(R.string.ms_wireless_hint)) {
+                    openSheet(Sheet.STARTUP_OPTIONS)
+                }
+            }
+            setting(R.string.ms_pair_title, R.string.ms_pair_safe_hint) {
+                Line(stringResource(R.string.ms_pair_title), stringResource(R.string.ms_pair_safe_hint)) {
+                    startActivity(Intent(this@MainActivity, AdbPairingTutorialActivity::class.java))
+                }
+            }
+            setting(R.string.ms_start_after_pair, R.string.ms_start_after_pair_hint) {
+                PreferenceFlag(PairingStatus.START_AFTER_PAIR, false,
+                    R.string.ms_start_after_pair, R.string.ms_start_after_pair_hint)
+            }
+            setting(R.string.ms_no_wifi_start, R.string.ms_no_wifi_running, R.string.ms_no_wifi_ready, R.string.ms_no_wifi_tcp_ready, R.string.ms_tcp_discovering, R.string.ms_tcp_discover_hint) {
+                OfflineStartupRow()
+            }
+            setting(R.string.ms_huawei_compat_title, R.string.ms_huawei_compat_hint) {
+                Line(stringResource(R.string.ms_huawei_compat_title), stringResource(R.string.ms_huawei_compat_hint)) {
+                    openSheet(Sheet.HUAWEI_COMPAT)
+                }
+            }
+            setting(R.string.ms_computer_start, R.string.ms_computer_subtitle) {
+                Line(stringResource(R.string.ms_computer_start), stringResource(R.string.ms_computer_subtitle)) {
+                    openSheet(Sheet.COMPUTER)
+                }
+            }
+            setting(R.string.ms_root_start, R.string.ms_root_subtitle) {
+                Line(stringResource(R.string.ms_root_start), stringResource(R.string.ms_root_subtitle)) {
+                    openSheet(Sheet.ROOT)
+                }
+            }
+        }
+        group {
+            setting(R.string.ms_boot_modes, R.string.ms_settings_boot_hint, extra = getString(bootMode.label)) {
                 Line(stringResource(R.string.ms_boot_modes), stringResource(R.string.ms_settings_boot_hint),
                     value = stringResource(bootMode.label)) {
                     openSheet(Sheet.BOOT_MODE)
                 }
-                Rule()
+            }
+            setting(R.string.ms_recovery, R.string.ms_recovery_hint) {
                 Row(
                     Modifier.fillMaxWidth().padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1578,7 +1717,8 @@ class MainActivity : LocalizedActivity() {
                         recovery = enabled
                     }
                 }
-                Rule()
+            }
+            setting(R.string.ms_offline_start, R.string.ms_offline_hint) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f)) {
@@ -1590,7 +1730,8 @@ class MainActivity : LocalizedActivity() {
                         offline = enabled
                     }
                 }
-                Rule()
+            }
+            setting(R.string.ms_stop_notice, R.string.ms_stop_notice_hint) {
                 PreferenceFlag(ServiceRecovery.STOP_NOTIFICATIONS, ServiceRecovery.DEFAULT_STOP_NOTIFICATIONS,
                     R.string.ms_stop_notice, R.string.ms_stop_notice_hint) {
                     if (MonetSUSettings.getPreferences().getBoolean(ServiceRecovery.STOP_NOTIFICATIONS, ServiceRecovery.DEFAULT_STOP_NOTIFICATIONS)) {
@@ -1600,7 +1741,8 @@ class MainActivity : LocalizedActivity() {
                         }
                     } else ServiceRecovery.clearStopNotice()
                 }
-                Rule()
+            }
+            setting(R.string.ms_service_status_notification, R.string.ms_service_status_notification_hint) {
                 PreferenceFlag(ServiceStatusNotification.KEY, ServiceStatusNotification.DEFAULT_ENABLED, R.string.ms_service_status_notification,
                     R.string.ms_service_status_notification_hint) {
                     if (ServiceStatusNotification.enabled() && Build.VERSION.SDK_INT >= 33 &&
@@ -1608,23 +1750,59 @@ class MainActivity : LocalizedActivity() {
                         requestStopNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                     } else ServiceStatusNotification.syncFromForeground(this@MainActivity)
                 }
-                Rule()
+            }
+            setting(R.string.ms_refresh_on_resume, R.string.ms_refresh_on_resume_hint) {
                 PreferenceFlag(DebuggingPreferences.REFRESH_ON_RESUME, true, R.string.ms_refresh_on_resume,
                     R.string.ms_refresh_on_resume_hint) {
                     if (MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.REFRESH_ON_RESUME, true)) reload()
                 }
-                Rule()
+            }
+            setting(R.string.ms_keep_screen_on_start, R.string.ms_keep_screen_on_start_hint) {
+                PreferenceFlag(StarterActivity.KEEP_SCREEN_ON_START, false,
+                    R.string.ms_keep_screen_on_start, R.string.ms_keep_screen_on_start_hint)
+            }
+            setting(R.string.ms_developer_options, R.string.ms_developer_hint) {
                 Line(stringResource(R.string.ms_developer_options),stringResource(R.string.ms_developer_hint)) { developerOptions() }
             }
-            TcpDebuggingPanel()
-            Block {
+            setting(R.string.ms_battery_exemption, R.string.ms_battery_exempted, R.string.ms_battery_not_exempt) {
+                Line(stringResource(R.string.ms_battery_exemption),
+                    stringResource(if (batteryExempt) R.string.ms_battery_exempted else R.string.ms_battery_not_exempt)) {
+                    requestBatteryExemption()
+                }
+            }
+            setting(R.string.ms_oem_autostart, R.string.ms_oem_autostart_hint) {
+                Line(stringResource(R.string.ms_oem_autostart), stringResource(R.string.ms_oem_autostart_hint)) {
+                    openOemStartupSettings()
+                }
+            }
+        }
+        group(standalone = true) {
+            setting(R.string.ms_tcp_mode, R.string.ms_tcp_warning, R.string.ms_tcp_fixed_port,
+                R.string.ms_tcp_random, R.string.ms_tcp_open, R.string.ms_tcp_use_existing,
+                R.string.ms_tcp_close, R.string.ms_tcp_unselect, R.string.ms_tcp_discover,
+                R.string.ms_tcp_persist, R.string.ms_tcp_persist_hint, R.string.ms_tcp_persist_enable,
+                R.string.ms_tcp_persist_disable, R.string.ms_tcp_off,
+                extra = TcpDebugging.configuredPort().toString()) {
+                TcpDebuggingPanel()
+            }
+        }
+        group {
+            setting(R.string.ms_restore_wireless_debugging, R.string.ms_restore_wireless_debugging_hint) {
                 PreferenceFlag(DebuggingPreferences.RESTORE_WIRELESS, false, R.string.ms_restore_wireless_debugging,
                     R.string.ms_restore_wireless_debugging_hint) {
                     DebuggingPreferences.sync(this@MainActivity)
                     if (MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.RESTORE_WIRELESS, false) &&
                         !DebuggingPreferences.hasPermission(this@MainActivity)) toast(getString(R.string.ms_debug_settings_permission_missing))
                 }
-                Rule()
+            }
+            setting(R.string.ms_usb_at_manual_start, R.string.ms_usb_at_manual_start_hint) {
+                PreferenceFlag(DebuggingPreferences.USB_ON_MANUAL_START, false,
+                    R.string.ms_usb_at_manual_start, R.string.ms_usb_at_manual_start_hint) {
+                    if (MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.USB_ON_MANUAL_START, false) &&
+                        !DebuggingPreferences.hasPermission(this@MainActivity)) toast(getString(R.string.ms_debug_settings_permission_missing))
+                }
+            }
+            setting(R.string.ms_disable_usb_at_boot, R.string.ms_disable_usb_at_boot_hint) {
                 PreferenceFlag(DebuggingPreferences.DISABLE_USB_AT_BOOT, false, R.string.ms_disable_usb_at_boot,
                     R.string.ms_disable_usb_at_boot_hint) {
                     if (MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.DISABLE_USB_AT_BOOT, false) &&
@@ -1641,20 +1819,25 @@ class MainActivity : LocalizedActivity() {
                         }
                     }
                 }
-                Rule()
+            }
+            setting(R.string.ms_pause_usb_debugging, R.string.ms_pause_usb_debugging_hint) {
                 Line(stringResource(R.string.ms_pause_usb_debugging), stringResource(R.string.ms_pause_usb_debugging_hint)) {
                     startActivity(Intent(this@MainActivity, DebugPauseActivity::class.java)
                         .putExtra(DebugPauseActivity.EXTRA_DEVELOPER_OPTIONS, false))
                 }
-                Rule()
+            }
+            setting(R.string.ms_pause_developer_options, R.string.ms_pause_developer_options_hint) {
                 Line(stringResource(R.string.ms_pause_developer_options), stringResource(R.string.ms_pause_developer_options_hint)) {
                     startActivity(Intent(this@MainActivity, DebugPauseActivity::class.java)
                         .putExtra(DebugPauseActivity.EXTRA_DEVELOPER_OPTIONS, true))
                 }
             }
-            Block {
+        }
+        group {
+            setting(R.string.ms_root_drop, R.string.ms_root_drop_hint) {
                 PreferenceFlag(MonetSUSettings.ROOT_DROP_TO_SHELL, false, R.string.ms_root_drop, R.string.ms_root_drop_hint)
-                Rule()
+            }
+            setting(R.string.ms_process_guard, R.string.ms_process_guard_hint) {
                 Row(
                     Modifier.fillMaxWidth().padding(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1669,14 +1852,17 @@ class MainActivity : LocalizedActivity() {
                         guard = enabled
                     }
                 }
-                Rule()
+            }
+            setting(R.string.ms_disable_usb_after_start, R.string.ms_disable_usb_after_start_hint) {
                 PreferenceFlag(ServiceStartup.DISABLE_USB_AFTER_START, false,
                     R.string.ms_disable_usb_after_start, R.string.ms_disable_usb_after_start_hint)
-                Rule()
+            }
+            setting(R.string.ms_hide_recents, R.string.ms_hide_recents_hint) {
                 PreferenceFlag(MonetSUSettings.HIDE_FROM_RECENTS, false, R.string.ms_hide_recents,
                     R.string.ms_hide_recents_hint, ::applyRecentsPreference)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    Rule()
+                }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                setting(R.string.ms_wireless_port, R.string.ms_wireless_port_hint, extra = configuredWirelessPort?.toString() ?: getString(R.string.ms_wireless_port_auto)) {
                     Line(
                         stringResource(R.string.ms_wireless_port),
                         stringResource(R.string.ms_wireless_port_hint),
@@ -1684,7 +1870,9 @@ class MainActivity : LocalizedActivity() {
                     ) { openSheet(Sheet.WIRELESS_PORT) }
                 }
             }
-            Block {
+        }
+        group {
+            setting(R.string.ms_live_log_toggle, R.string.ms_settings_live_log_hint) {
                 Row(
                     Modifier.fillMaxWidth().padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1700,31 +1888,78 @@ class MainActivity : LocalizedActivity() {
                         lifecycleScope.launch(Dispatchers.IO) { Diagnostics.readServiceLog() }
                     }
                 }
-                Rule()
+            }
+            setting(R.string.ms_crash_log, R.string.ms_settings_crash_log_hint) {
                 Line(stringResource(R.string.ms_crash_log), stringResource(R.string.ms_settings_crash_log_hint)) {
                     startActivity(Intent(this@MainActivity, CrashLogActivity::class.java))
                 }
-                Rule()
+            }
+            setting(R.string.ms_clear_cache, R.string.ms_cache_clear_hint, extra = currentCacheLabel) {
                 Line(stringResource(R.string.ms_clear_cache), stringResource(R.string.ms_cache_clear_hint),
                     value = cacheSizeLabel()) { openSheet(Sheet.CLEAR_CACHE) }
-                Rule()
+            }
+            setting(R.string.ms_backup, R.string.ms_backup_hint) {
                 Line(stringResource(R.string.ms_backup), stringResource(R.string.ms_backup_hint)) {
                     backupSettings.launch(Intent(this@MainActivity, BackupActivity::class.java))
                 }
             }
-            Block {
+        }
+        group {
+            setting(R.string.ms_update_title, R.string.ms_settings_updates_hint, extra = updateChannel.label) {
                 Line(stringResource(R.string.ms_update_title), stringResource(R.string.ms_settings_updates_hint),
                     value = updateChannel.label) { openSheet(Sheet.UPDATES) }
-                Rule()
+            }
+            setting(R.string.ms_about, R.string.ms_settings_about_hint, extra = BuildConfig.VERSION_NAME) {
                 Line(stringResource(R.string.ms_about), stringResource(R.string.ms_settings_about_hint),
                     value = BuildConfig.VERSION_NAME) { openSheet(Sheet.ABOUT) }
-                Rule()
+            }
+            setting(R.string.ms_licenses, R.string.ms_settings_licenses_hint) {
                 Line(stringResource(R.string.ms_licenses), stringResource(R.string.ms_settings_licenses_hint)) {
                     openSheet(Sheet.LICENSES)
                 }
             }
         }
+
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            AppSearchField(query, R.string.ms_settings_search) { query = it }
+            var hasResults = false
+            groups.forEach { group ->
+                val visible = group.entries.filter { entry ->
+                    terms.all { term -> entry.searchText.any { it.contains(term, ignoreCase = true) } }
+                }
+                if (visible.isNotEmpty()) {
+                    hasResults = true
+                    key(group.entries.first().id) {
+                        if (group.standalone) {
+                            visible.forEach { it.content() }
+                        } else {
+                            Block {
+                                visible.forEachIndexed { index, entry ->
+                                    if (index > 0) Rule()
+                                    key(entry.id) { entry.content() }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (!hasResults) {
+                Label(stringResource(R.string.ms_settings_search_empty), 14, muted(),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp))
+            }
+        }
     }
+
+    private data class SettingsSearchEntry(
+        val id: Int,
+        val searchText: List<String>,
+        val content: @Composable () -> Unit,
+    )
+
+    private data class SettingsSearchGroup(
+        val entries: List<SettingsSearchEntry>,
+        val standalone: Boolean,
+    )
 
     @Composable
     private fun cacheSizeLabel(): String {
@@ -1872,18 +2107,24 @@ class MainActivity : LocalizedActivity() {
         var recorded by remember { mutableStateOf(TcpDebugging.recordedPort()) }
         var selected by remember { mutableStateOf(TcpDebugging.selectedPort()) }
         var owned by remember { mutableStateOf(TcpDebugging.owned()) }
+        var persisted by remember { mutableStateOf(PersistentTcpDebugging.recordedPort()) }
+        var persistVerified by remember { mutableStateOf(PersistentTcpDebugging.lastVerified()) }
         var action by remember { mutableStateOf(0) }
         var busy by remember { mutableStateOf(false) }
         var result by remember { mutableStateOf<Int?>(null) }
         fun refreshState() {
             recorded = TcpDebugging.recordedPort()
             selected = TcpDebugging.selectedPort()
+            tcpReadyPort = selected
             owned = TcpDebugging.owned()
+            persisted = PersistentTcpDebugging.recordedPort()
+            persistVerified = PersistentTcpDebugging.lastVerified()
         }
         val validPort = portText.toIntOrNull()?.takeIf { it in 1024..65535 }
         fun perform(which: Int) {
             if (busy) return
-            val port = validPort ?: return
+            val port = validPort
+            if (which in 1..2 && port == null) return
             action = 0
             busy = true
             result = null
@@ -1891,15 +2132,24 @@ class MainActivity : LocalizedActivity() {
                 try {
                     when (which) {
                         1 -> {
-                            TcpDebugging.setConfiguration(port, random)
-                            TcpDebugging.activate(port, random)
+                            val chosen = requireNotNull(port)
+                            TcpDebugging.setConfiguration(chosen, random)
+                            TcpDebugging.activate(chosen, random)
                         }
                         2 -> {
-                            TcpDebugging.setConfiguration(port, random)
-                            TcpDebugging.useExisting(port)
+                            val chosen = requireNotNull(port)
+                            TcpDebugging.setConfiguration(chosen, random)
+                            TcpDebugging.useExisting(chosen)
                         }
                         3 -> TcpDebugging.deactivate()
                         4 -> if (!TcpDebugging.verify()) result = R.string.ms_tcp_unverified
+                        5 -> {
+                            val found = TcpDebugging.discoverExisting()
+                            if (found == null) result = R.string.ms_tcp_discover_none
+                            else portText = found.toString()
+                        }
+                        6 -> PersistentTcpDebugging.enable()
+                        7 -> PersistentTcpDebugging.disable()
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -1924,6 +2174,7 @@ class MainActivity : LocalizedActivity() {
                 if (busy) Label(stringResource(R.string.ms_waiting_service), 14, muted())
                 result?.let { Label(stringResource(it), 14, muted()) }
                 if (!busy && current == null) {
+                    Action(stringResource(R.string.ms_tcp_discover), Modifier.fillMaxWidth()) { action = 5 }
                     Label(stringResource(R.string.ms_tcp_fixed_port), 15)
                     BasicTextField(portText, { portText = it.filter(Char::isDigit).take(5) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -1939,32 +2190,137 @@ class MainActivity : LocalizedActivity() {
                     } else Label(stringResource(R.string.ms_tcp_invalid_port), 13, muted())
                 } else if (!busy && current != null) {
                     Action(stringResource(R.string.ms_refresh), Modifier.fillMaxWidth()) { perform(4) }
-                    Action(stringResource(if (owned) R.string.ms_tcp_close else R.string.ms_tcp_unselect), Modifier.fillMaxWidth(), danger = owned) { action = 3 }
+                    if (persisted == null) {
+                        Action(stringResource(if (owned) R.string.ms_tcp_close else R.string.ms_tcp_unselect), Modifier.fillMaxWidth(), danger = owned) { action = 3 }
+                    }
+                }
+                Rule()
+                Label(stringResource(R.string.ms_tcp_persist), 18, weight = FontWeight.SemiBold)
+                Label(stringResource(R.string.ms_tcp_persist_hint), 13, muted())
+                val persistentPort = persisted
+                if (persistentPort != null) {
+                    Label(stringResource(if (persistVerified) R.string.ms_tcp_persist_recorded else R.string.ms_tcp_persist_pending, persistentPort), 15, accent())
+                    if (!busy) Action(stringResource(R.string.ms_tcp_persist_disable), Modifier.fillMaxWidth(), danger = true) { action = 7 }
+                } else if (!busy && owned && selected != null) {
+                    Action(stringResource(R.string.ms_tcp_persist_enable), Modifier.fillMaxWidth()) { action = 6 }
+                } else if (!busy) {
+                    Label(stringResource(R.string.ms_tcp_persist_owned_required), 13, muted())
                 }
             }
         }
         if (action != 0) Dialog(onDismissRequest = { action = 0 }) {
             val entrance = rememberDialogEntrance()
             GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Label(stringResource(when (action) {
-                        1 -> R.string.ms_tcp_open
-                        2 -> R.string.ms_tcp_use_existing
-                        else -> if (owned) R.string.ms_tcp_close else R.string.ms_tcp_unselect
-                    }), 20, weight = FontWeight.Bold)
+                FixedDialogLayout(
+                    header = {
+                        Label(stringResource(when (action) {
+                            1 -> R.string.ms_tcp_open
+                            2 -> R.string.ms_tcp_use_existing
+                            5 -> R.string.ms_tcp_discover
+                            6 -> R.string.ms_tcp_persist_enable
+                            7 -> R.string.ms_tcp_persist_disable
+                            else -> if (owned) R.string.ms_tcp_close else R.string.ms_tcp_unselect
+                        }), 20, weight = FontWeight.Bold)
+                    },
+                    footer = {
+                        Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
+                            val which = action
+                            identity.run { perform(which) }
+                        }
+                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { action = 0 }
+                    },
+                ) {
                     Label(stringResource(when (action) {
                         1 -> R.string.ms_tcp_open_confirm
                         2 -> R.string.ms_tcp_existing_confirm
+                        5 -> R.string.ms_tcp_discover_hint
+                        6 -> R.string.ms_tcp_persist_warning
+                        7 -> R.string.ms_tcp_persist_disable_confirm
                         else -> if (owned) R.string.ms_tcp_close_confirm else R.string.ms_tcp_unselect_confirm
                     }), 14, muted())
-                    Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
-                        val which = action
-                        identity.run { perform(which) }
-                    }
-                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { action = 0 }
                 }
             }
         }
+    }
+
+    @Composable
+    private fun OfflineStartupRow() {
+        val offline by OfflineAccess.connection.collectAsState()
+        val tcp = tcpReadyPort
+        val ready = offline != null && OfflineAccess.canStart()
+        val hint = when {
+            service != null -> R.string.ms_no_wifi_running
+            ready -> R.string.ms_no_wifi_ready
+            tcp != null -> R.string.ms_no_wifi_tcp_ready
+            discoveringTcp -> R.string.ms_tcp_discovering
+            else -> R.string.ms_tcp_discover_hint
+        }
+        Line(stringResource(R.string.ms_no_wifi_start), stringResource(hint)) {
+            if (service != null) toast(getString(R.string.ms_no_wifi_running))
+            else if (ready) launchOfflineStarter()
+            else if (tcp != null) launchWirelessStarter(replaceRunning = false)
+            else discoverTcpAndStart()
+        }
+    }
+
+    private fun discoverTcpAndStart() = identity.run {
+        if (discoveringTcp || service != null) return@run
+        discoveringTcp = true
+        lifecycleScope.launch {
+            try {
+                val port = TcpDebugging.discoverExisting()
+                tcpReadyPort = TcpDebugging.selectedPort()
+                if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) || isFinishing || isDestroyed) return@launch
+                if (port != null) {
+                    dismissSheet()
+                    startActivity(Intent(this@MainActivity, StarterActivity::class.java)
+                        .putExtra(StarterActivity.EXTRA_IS_ROOT, false)
+                        .putExtra(StarterActivity.EXTRA_REPLACE_RUNNING, false))
+                } else {
+                    toast(getString(R.string.ms_tcp_discover_none))
+                    openSheet(Sheet.STARTUP_OPTIONS)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: TcpFailure) {
+                toast(getString(error.label))
+                if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) openSheet(Sheet.STARTUP_OPTIONS)
+            } catch (_: Exception) {
+                toast(getString(R.string.ms_tcp_discover_none))
+            } finally {
+                discoveringTcp = false
+            }
+        }
+    }
+
+    private fun openSystemSettings(intent: Intent): Boolean = runCatching {
+        val info = packageManager.resolveActivity(intent, PackageManager.MATCH_SYSTEM_ONLY)?.activityInfo
+            ?: return false
+        if (!info.exported || info.applicationInfo.flags and
+            (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0) return false
+        intent.component = ComponentName(info.packageName, info.name)
+        startActivity(intent)
+        true
+    }.getOrDefault(false)
+
+    private fun openAppSettings() {
+        if (!openSystemSettings(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                android.net.Uri.fromParts("package", packageName, null)))) {
+            toast(getString(R.string.ms_system_settings_unavailable))
+        }
+    }
+
+    private fun requestBatteryExemption() {
+        val power = getSystemService(PowerManager::class.java)
+        batteryExempt = power.isIgnoringBatteryOptimizations(packageName)
+        if (!batteryExempt && openSystemSettings(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                android.net.Uri.fromParts("package", packageName, null)))) return
+        if (!openSystemSettings(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) openAppSettings()
+    }
+
+    private fun openOemStartupSettings() {
+        if (com.monetcarlos.monetsu.manager.tools.OemStartupNavigation.openVendorSettings(this)) return
+        startActivity(Intent(this, com.monetcarlos.monetsu.manager.tools.OemStartupGuideActivity::class.java))
     }
 
     private fun launchOfflineStarter() = identity.run {
@@ -1993,9 +2349,6 @@ class MainActivity : LocalizedActivity() {
         LaunchedEffect(detailBack) { detailBack.enter() }
         val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
         val close = { detailBack.close(if (rtl) -1f else 1f) }
-        val surface = paper()
-        val scroll = rememberScrollState()
-        val backdrop = rememberLayerBackdrop()
         Box(Modifier.fillMaxSize()) {
             Box(Modifier.matchParentSize()
                 .drawBehind {
@@ -2019,11 +2372,69 @@ class MainActivity : LocalizedActivity() {
                         awaitPointerEventScope { while (true) awaitPointerEvent() }
                     }
             ) {
-                Column(
-                    Modifier.fillMaxWidth().layerBackdrop(backdrop).verticalScroll(scroll).padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(15.dp)
+                FixedDialogLayout(
+                    spacing = 15.dp,
+                    header = { Label(document ?: stringResource(current.title), 22, weight = FontWeight.Bold) },
+                    footer = {
+                        when (current) {
+                            Sheet.ADB_STOP -> {
+                                page.app?.independentAdb?.let { app ->
+                                    Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true) {
+                                        stopIndependentAdb(app)
+                                    }
+                                }
+                            }
+                            Sheet.BATCH_REVOKE -> {
+                                Action(stringResource(R.string.ms_batch_revoke), Modifier.fillMaxWidth(), danger = true) { identity.run(action = ::revokeSelection) }
+                            }
+                            Sheet.CLEAR_CACHE -> {
+                                if (!cacheClearing && cacheUsage?.let { it.bytes > 0 || !it.complete } == true) {
+                                    Action(stringResource(R.string.ms_clear_cache), Modifier.fillMaxWidth(), danger = true,
+                                        click = ::clearCache)
+                                }
+                            }
+                            Sheet.STOP_ACCESSIBILITY -> {
+                                Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true) {
+                                    dismissSheet()
+                                    MonetSUAccessibilityService.connection.value?.disableSelf()
+                                }
+                            }
+                            Sheet.STOP -> {
+                                Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true) {
+                                    identity.run {
+                                        dismissSheet()
+                                        ServiceRecovery.pauseForStop()
+                                        runCatching { MonetSU.exit() }.onFailure {
+                                            if (MonetSU.pingBinder()) toast(getString(R.string.ms_stop_failed))
+                                        }
+                                    }
+                                }
+                            }
+                            Sheet.COMPUTER -> {
+                                Action(stringResource(R.string.ms_copy_command),Modifier.fillMaxWidth(),true) {
+                                    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("MonetSU",Starter.adbCommand))
+                                    toast(getString(R.string.ms_command_copied)); dismissSheet()
+                                }
+                            }
+                            Sheet.ROOT -> {
+                                Action(stringResource(R.string.ms_continue_start),Modifier.fillMaxWidth(),true) {
+                                    identity.run {
+                                        dismissSheet()
+                                        startActivity(Intent(this@MainActivity, StarterActivity::class.java)
+                                            .putExtra(StarterActivity.EXTRA_IS_ROOT, true)
+                                            .putExtra(StarterActivity.EXTRA_REPLACE_RUNNING, service != null))
+                                    }
+                                }
+                            }
+                            else -> Unit
+                        }
+                        Action(
+                            stringResource(if (current == Sheet.ADB_STOP) R.string.ms_adb_service_keep else R.string.ms_close),
+                            Modifier.fillMaxWidth(),
+                            click = close,
+                        )
+                    },
                 ) {
-                    Label(document ?: stringResource(current.title), 22, weight = FontWeight.Bold)
                     when(current) {
                         Sheet.UPDATES -> {
                             Label(stringResource(R.string.ms_update_channel), 15, muted())
@@ -2128,11 +2539,6 @@ class MainActivity : LocalizedActivity() {
                         Sheet.ADB_ACTIVATION -> AdbActivationOptions()
                         Sheet.ADB_STOP -> page.app?.let { target ->
                             Label(stringResource(R.string.ms_adb_service_stop_hint, target.name), 15, muted())
-                            target.independentAdb?.let { app ->
-                                Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true) {
-                                    stopIndependentAdb(app)
-                                }
-                            }
                         }
                         Sheet.APP_ACCESS_UNAVAILABLE -> {
                             val target = page.app
@@ -2167,7 +2573,6 @@ class MainActivity : LocalizedActivity() {
                         }
                         Sheet.BATCH_REVOKE -> {
                             Label(stringResource(R.string.ms_batch_revoke_hint, selection.orEmpty().size), 15, muted())
-                            Action(stringResource(R.string.ms_batch_revoke), Modifier.fillMaxWidth(), danger = true) { identity.run(action = ::revokeSelection) }
                         }
                         Sheet.APPEARANCE -> ChoiceOptions(
                             Appearance.entries, appearance,
@@ -2218,48 +2623,19 @@ class MainActivity : LocalizedActivity() {
                         Sheet.CLEAR_CACHE -> {
                             Label(cacheSizeLabel(), 22, weight = FontWeight.SemiBold)
                             Label(stringResource(R.string.ms_cache_clear_hint), 14, muted())
-                            if (!cacheClearing && cacheUsage?.let { it.bytes > 0 || !it.complete } == true) {
-                                Action(stringResource(R.string.ms_clear_cache), Modifier.fillMaxWidth(), danger = true,
-                                    click = ::clearCache)
-                            }
                         }
                         Sheet.STOP_ACCESSIBILITY -> {
                             Label(stringResource(R.string.ms_accessibility_mode_stop), 15, muted())
-                            Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true) {
-                                dismissSheet()
-                                MonetSUAccessibilityService.connection.value?.disableSelf()
-                            }
                         }
                         Sheet.STOP -> {
                             Label(stringResource(R.string.ms_stop_hint),15,muted())
-                            Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true) {
-                                identity.run {
-                                    dismissSheet()
-                                    ServiceRecovery.pauseForStop()
-                                    runCatching { MonetSU.exit() }.onFailure {
-                                        if (MonetSU.pingBinder()) toast(getString(R.string.ms_stop_failed))
-                                    }
-                                }
-                            }
                         }
                         Sheet.COMPUTER -> {
                             Label(stringResource(R.string.ms_computer_details),15,muted())
                             Label(Starter.adbCommand,14,accent())
-                            Action(stringResource(R.string.ms_copy_command),Modifier.fillMaxWidth(),true) {
-                                getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("MonetSU",Starter.adbCommand))
-                                toast(getString(R.string.ms_command_copied)); dismissSheet()
-                            }
                         }
                         Sheet.ROOT -> {
                             Label(stringResource(R.string.ms_root_details),15,muted())
-                            Action(stringResource(R.string.ms_continue_start),Modifier.fillMaxWidth(),true) {
-                                identity.run {
-                                    dismissSheet()
-                                    startActivity(Intent(this@MainActivity, StarterActivity::class.java)
-                                        .putExtra(StarterActivity.EXTRA_IS_ROOT, true)
-                                        .putExtra(StarterActivity.EXTRA_REPLACE_RUNNING, service != null))
-                                }
-                            }
                         }
                         Sheet.STARTUP_OPTIONS -> {
                             WirelessStartup(serviceRunning = service != null)
@@ -2268,6 +2644,35 @@ class MainActivity : LocalizedActivity() {
                                 ComputerAndRoot()
                                 Rule()
                                 Line(stringResource(R.string.ms_accessibility_mode), click = ::openAccessibilityMode)
+                                Rule()
+                                Line(stringResource(R.string.ms_huawei_compat_title), stringResource(R.string.ms_huawei_compat_hint)) {
+                                    openSheet(Sheet.HUAWEI_COMPAT)
+                                }
+                            }
+                        }
+                        Sheet.HUAWEI_COMPAT -> {
+                            Label(stringResource(R.string.ms_huawei_compat_hint), 15)
+                            Label(stringResource(R.string.ms_huawei_compat_detail), 14, muted())
+                            Block {
+                                if (service != null) {
+                                    Label(stringResource(R.string.ms_no_wifi_running), 14, muted(),
+                                        modifier = Modifier.padding(16.dp))
+                                } else if (discoveringTcp) {
+                                    Label(stringResource(R.string.ms_tcp_discovering), 14, muted(),
+                                        modifier = Modifier.padding(16.dp))
+                                } else {
+                                    Line(stringResource(R.string.ms_tcp_discover_start),
+                                        stringResource(R.string.ms_tcp_discover_hint), click = ::discoverTcpAndStart)
+                                }
+                                Rule()
+                                Line(stringResource(R.string.ms_pair_title), stringResource(R.string.ms_pair_safe_hint)) {
+                                    dismissSheet()
+                                    startActivity(Intent(this@MainActivity, AdbPairingTutorialActivity::class.java))
+                                }
+                                Rule()
+                                Line(stringResource(R.string.ms_computer_start), stringResource(R.string.ms_computer_subtitle)) {
+                                    openSheet(Sheet.COMPUTER)
+                                }
                             }
                         }
                         Sheet.WIRELESS_PORT -> {
@@ -2340,19 +2745,6 @@ class MainActivity : LocalizedActivity() {
                             }
                         }
                     }
-                    Action(
-                        stringResource(if (current == Sheet.ADB_STOP) R.string.ms_adb_service_keep else R.string.ms_close),
-                        Modifier.fillMaxWidth(),
-                        click = close,
-                    )
-                }
-                if (scroll.canScrollBackward) {
-                    Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(18.dp)
-                        .progressiveEdgeBackdrop(backdrop, surface))
-                }
-                if (scroll.canScrollForward) {
-                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(18.dp)
-                        .progressiveEdgeBackdrop(backdrop, surface, bottom = true))
                 }
             }
         }

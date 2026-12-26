@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="ms_console_title">시스템 로그</string>
+    <string name="ms_console_hint">MonetSU 앱, 시작 및 서비스 진단 로그만 표시</string>
+    <string name="ms_console_disabled">먼저 설정에서 실행 로그를 활성화하세요</string>
+    <string name="ms_console_info">정보</string>
+    <string name="ms_console_live">실시간</string>
+    <string name="ms_console_record">기록</string>
+    <string name="ms_console_saved">저장됨</string>
+    <string name="ms_console_search">로그 검색</string>
+    <string name="ms_console_share">공유</string>
+    <string name="ms_console_snapshot">스냅샷 저장</string>
+    <string name="ms_console_record_hint">이 화면이 표시되는 동안 최대 5분 또는 저장 용량 한도까지 새 이벤트를 기록합니다. 중지하면 비공개 스냅샷으로 저장됩니다</string>
+    <string name="ms_console_count">기록된 이벤트 %1$d개</string>
+    <string name="ms_console_stop_save">중지 및 저장</string>
+    <string name="ms_console_start_record">기록 시작</string>
+    <string name="ms_console_back_list">저장된 로그로 돌아가기</string>
+    <string name="ms_console_delete">스냅샷 삭제</string>
+    <string name="ms_console_saved_ok">스냅샷이 저장되었습니다</string>
+    <string name="ms_console_source">출처</string>
+    <string name="ms_console_level">수준</string>
+    <string name="ms_console_retention_short">보관 기간</string>
+</resources>

@@ -54,21 +54,27 @@ class BackupActivity : SubpageActivity() {
                 Dialog(onDismissRequest = { restoreFile = null }) {
                     val entrance = rememberDialogEntrance()
                     GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                            Label(stringResource(R.string.ms_backup_restore), 22, weight = FontWeight.Bold)
-                            Label(stringResource(R.string.ms_backup_confirm), 15, muted())
-                            Action(stringResource(R.string.ms_backup_restore), Modifier.fillMaxWidth(), primary = true) {
-                                restoreFile = null
-                                performBackupAction {
-                                    val language = SettingsBackup.restore(this@BackupActivity, uri)
-                                    setResult(Activity.RESULT_OK)
-                                    MonetSUSettings.applyNightMode(this@BackupActivity)
-                                    if (language != AppLanguage.current(this@BackupActivity)) language.applyTo(this@BackupActivity)
-                                    showMessage(R.string.ms_backup_restored)
-                                    finish()
+                        FixedDialogLayout(
+                            padding = 20.dp, spacing = 14.dp,
+                            header = {
+                                Label(stringResource(R.string.ms_backup_restore), 22, weight = FontWeight.Bold)
+                            },
+                            footer = {
+                                Action(stringResource(R.string.ms_backup_restore), Modifier.fillMaxWidth(), primary = true) {
+                                    restoreFile = null
+                                    performBackupAction {
+                                        val language = SettingsBackup.restore(this@BackupActivity, uri)
+                                        setResult(Activity.RESULT_OK)
+                                        MonetSUSettings.applyNightMode(this@BackupActivity)
+                                        if (language != AppLanguage.current(this@BackupActivity)) language.applyTo(this@BackupActivity)
+                                        showMessage(R.string.ms_backup_restored)
+                                        finish()
+                                    }
                                 }
-                            }
-                            Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { restoreFile = null }
+                                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { restoreFile = null }
+                            },
+                        ) {
+                            Label(stringResource(R.string.ms_backup_confirm), 15, muted())
                         }
                     }
                 }

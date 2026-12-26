@@ -11,9 +11,11 @@ plugins {
 }
 
 android {
+    compileSdkVersion 'android-37.0'
     namespace 'com.monetcarlos.monetsu.manager'
     defaultConfig {
         applicationId "com.monetcarlos.monetsu"
+        targetSdk 37
         versionCode rootProject.ext.versionCode
         versionName rootProject.ext.versionName
         externalNativeBuild {

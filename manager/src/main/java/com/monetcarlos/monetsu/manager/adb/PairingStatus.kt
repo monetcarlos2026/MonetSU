@@ -7,12 +7,15 @@ import kotlinx.coroutines.flow.asStateFlow
 internal object PairingStatus {
     enum class Phase { READY, SEARCHING, CODE_FOUND, CONNECTING, PAIRED, FAILED }
 
+    const val START_AFTER_PAIR = "start_after_wireless_pair"
     private const val PAIRED_KEY = "wireless_pairing_confirmed"
     private val current = MutableStateFlow(
         if (isPaired()) Phase.PAIRED
         else Phase.READY
     )
     val phase = current.asStateFlow()
+    private val successfulPairs = MutableStateFlow(0L)
+    val generation = successfulPairs.asStateFlow()
 
     fun isPaired(): Boolean = MonetSUSettings.getPreferences().getBoolean(PAIRED_KEY, false)
 
@@ -22,6 +25,7 @@ internal object PairingStatus {
 
     fun confirm() {
         MonetSUSettings.getPreferences().edit().putBoolean(PAIRED_KEY, true).apply()
+        successfulPairs.value += 1L
         update(Phase.PAIRED)
     }
 

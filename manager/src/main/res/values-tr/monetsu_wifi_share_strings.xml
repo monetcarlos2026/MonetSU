@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi erişim noktası paylaşımı</string>
+    <string name="ms_wifi_share_home_hint">Bağlı Wi-Fi ağını sistem erişim noktası üzerinden paylaş</string>
+    <string name="ms_wifi_share_intro">Sistem destekliyorsa bu telefonun erişim noktasına bağlanan cihazlar mevcut Wi-Fi ağına erişebilir</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi ve erişim noktasını aynı anda kullanma</string>
+    <string name="ms_wifi_share_supported">Destekleniyor</string>
+    <string name="ms_wifi_share_unsupported">Desteklenmiyor</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi bağlantısı</string>
+    <string name="ms_wifi_share_connected">Bağlı</string>
+    <string name="ms_wifi_share_disconnected">Bağlı değil</string>
+    <string name="ms_wifi_share_hotspot">Sistem Wi-Fi erişim noktası</string>
+    <string name="ms_wifi_share_on">Açık</string>
+    <string name="ms_wifi_share_off">Kapalı</string>
+    <string name="ms_wifi_share_mobile">Varsayılan SIM mobil verileri</string>
+    <string name="ms_wifi_share_notice">Erişim noktasının kaynak ağını Android seçer. Mobil veri ücreti oluşmaması için erişim noktasını açmadan önce tüm SIM kartların mobil verilerini elle kapatın; Wi-Fi bağlantısı kesilirse erişim noktasını kapatın. Bu göstergeler gerçek kaynak ağı doğrulamaz</string>
+    <string name="ms_wifi_share_restricted">Cihaz politikası internet paylaşımını kısıtlıyor</string>
+    <string name="ms_wifi_share_open_hotspot">Erişim noktası ayarlarını aç</string>
+    <string name="ms_wifi_share_open_wifi">Wi-Fi ayarlarını aç</string>
+    <string name="ms_wifi_share_open_data">Mobil veri ayarlarını aç</string>
+    <string name="ms_wifi_share_unknown">Bilinmiyor</string>
+    <string name="ms_wifi_share_settings_unavailable">Sistem ayarlarına erişilemiyor</string>
+</resources>

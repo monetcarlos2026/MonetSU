@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">Обнаружить авторизованные локальные TCP-порты</string>
+    <string name="ms_tcp_discover_start">Обнаружить локальный порт и запустить</string>
+    <string name="ms_tcp_discovering">Проверка известных локальных портов…</string>
+    <string name="ms_tcp_discover_hint">Проверять только известные порты своего устройства с существующим ключом ADB; без сканирования сети, открытия порта или обхода сопряжения</string>
+    <string name="ms_tcp_discover_none">Авторизованный локальный TCP-порт не найден. Используйте беспроводное сопряжение или авторизованное подключение</string>
+    <string name="ms_tcp_persist">Постоянный TCP (Root)</string>
+    <string name="ms_tcp_persist_hint">Необязательно: сохранять авторизованный TCP-порт MonetSU после перезагрузки через root. Выключено по умолчанию, без обхода авторизации ADB</string>
+    <string name="ms_tcp_persist_recorded">Порт %1$d · последняя проверка успешна</string>
+    <string name="ms_tcp_persist_pending">Порт %1$d · может требоваться восстановление</string>
+    <string name="ms_tcp_persist_enable">Включить постоянный TCP</string>
+    <string name="ms_tcp_persist_disable">Восстановить настройку постоянного TCP</string>
+    <string name="ms_tcp_persist_warning">Root сохранит этот авторизованный ADB-порт без TLS после перезагрузки. Он может быть доступен из локальной сети; используйте доверенную сеть и восстановите настройку перед удалением MonetSU</string>
+    <string name="ms_tcp_persist_disable_confirm">Восстановить предыдущее неактивное состояние? TCP-порт текущей загрузки может требоваться закрыть отдельно</string>
+    <string name="ms_tcp_persist_owned_required">Сначала откройте и проверьте порт TCP, созданный MonetSU</string>
+    <string name="ms_tcp_persist_root">Требуется авторизация root</string>
+    <string name="ms_tcp_persist_failed">Не удалось проверить постоянный TCP. Проверьте root и политику устройства; повторите восстановление при наличии ожидающей записи</string>
+    <string name="ms_tcp_persist_external">Обнаружена внешняя постоянная настройка TCP; она не изменена</string>
+    <string name="ms_tcp_persist_disable_first">Сначала восстановите настройку постоянного TCP, затем закройте порт</string>
+    <string name="ms_huawei_compat_title">Совместимый запуск Huawei</string>
+    <string name="ms_huawei_compat_hint">Для пробного использования на устройствах Huawei с поддержкой приложений Android и ADB (кроме нативной HarmonyOS)</string>
+    <string name="ms_huawei_compat_detail">Подключается только к локальной службе ADB, уже авторизованной для этого приложения. Не открывает порты автоматически и не обходит защиту системы. Устройства без Android ADB не поддерживаются</string>
+</resources>

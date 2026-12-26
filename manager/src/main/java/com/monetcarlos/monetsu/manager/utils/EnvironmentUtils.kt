@@ -19,9 +19,14 @@ object EnvironmentUtils {
         return System.getenv("PATH")?.split(File.pathSeparatorChar)?.find { File("$it/su").exists() } != null
     }
 
-    fun getAdbTcpPort(): Int {
-        var port = SystemProperties.getInt("service.adb.tcp.port", -1)
-        if (port == -1) port = SystemProperties.getInt("persist.adb.tcp.port", -1)
-        return port
-    }
+    fun getAdbTcpCandidatePorts(): List<Int> =
+        listOf("service.adb.tcp.port", "persist.adb.tcp.port").mapNotNull { name ->
+            runCatching { SystemProperties.getInt(name, -1) }.getOrNull()?.takeIf { it in 1024..65535 }
+        }.distinct()
+
+    fun getAdbTcpPort(): Int = getAdbTcpCandidatePorts().firstOrNull() ?: -1
+
+    fun getAdbTlsPort(): Int? = runCatching {
+        SystemProperties.getInt("service.adb.tls.port", -1)
+    }.getOrNull()?.takeIf { it in 1..65535 }
 }

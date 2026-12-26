@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="ms_tcp_discover">ھوقۇقلۇق يەرلىك TCP ئېغىزلىرىنى بايقاش</string>
+    <string name="ms_tcp_discover_start">يەرلىك ئېغىزنى بايقاپ قوزغىتىش</string>
+    <string name="ms_tcp_discovering">يەرلىك ئېغىز تاللاشلىرى تەكشۈرۈلۈۋاتىدۇ…</string>
+    <string name="ms_tcp_discover_hint">مەۋجۇت ADB ئاچقۇچى بىلەن بۇ ئۈسكۈنىدىكى مەلۇم ئېغىزلارنىلا تەكشۈرۈش. LAN ئىزدەش، يېڭى تىڭشىغۇچى ياكى جۈپلەشتىن ئايلىنىپ ئۆتۈش يوق</string>
+    <string name="ms_tcp_discover_none">ھوقۇقلۇق يەرلىك TCP ئېغىزى تېپىلمىدى. سىمسىز جۈپلەش ياكى مەۋجۇت ھوقۇقلۇق ئۇلىنىشنى ئىشلىتىڭ</string>
+    <string name="ms_tcp_persist">داۋاملىق TCP (Root)</string>
+    <string name="ms_tcp_persist_hint">ئىختىيارىي: Root ئارقىلىق قايتا قوزغالغاندا دەلىللەنگەن MonetSU TCP ئېغىزىنى ساقلاش. كۆڭۈلدىكى ھالەتتە تاقاق؛ ADB ھوقۇقىدىن ئايلىنىپ ئۆتمەيدۇ</string>
+    <string name="ms_tcp_persist_recorded">ئېغىز %1$d · ئاخىرقى جەزملەشتۈرۈلگەن</string>
+    <string name="ms_tcp_persist_pending">ئېغىز %1$d · ئەسلىگە كەلتۈرۈش كېرەك بولۇشى مۇمكىن</string>
+    <string name="ms_tcp_persist_enable">داۋاملىق TCP نى ئېچىش</string>
+    <string name="ms_tcp_persist_disable">داۋاملىق TCP تەڭشىكىنى ئەسلىگە كەلتۈرۈش</string>
+    <string name="ms_tcp_persist_warning">Root قايتا قوزغالغاندىن كېيىن بۇ دەلىللەنگەن TLS سىز ADB ئېغىزىنى ئوچۇق ساقلايدۇ. LAN ئۇنى زىيارەت قىلىشى مۇمكىن؛ پەقەت ئىشەنچلىك توردا ئىشلىتىڭ ۋە MonetSU نى ئۆچۈرۈشتىن بۇرۇن تەڭشەكنى ئەسلىگە كەلتۈرۈڭ</string>
+    <string name="ms_tcp_persist_disable_confirm">بۇرۇنقى پائالىيەتسىز داۋاملىق تەڭشەكنى ئەسلىگە كەلتۈرەمسىز؟ نۆۋەتتىكى قوزغىلىش TCP تىڭشىغۇچىسىنى ئايرىم تاقاش كېرەك بولۇشى مۇمكىن</string>
+    <string name="ms_tcp_persist_owned_required">ئالدى بىلەن MonetSU ياراتقان TCP ئېغىزىنى قوزغىتىپ جەزملەشتۈرۈڭ</string>
+    <string name="ms_tcp_persist_root">Root ھوقۇقى كېرەك</string>
+    <string name="ms_tcp_persist_failed">داۋاملىق TCP تەڭشىكى جەزملەشتۈرۈلمىدى. Root ۋە ئۈسكۈنە سىياسىتىنى تەكشۈرۈڭ؛ كۈتۈلۈۋاتقان خاتىرە قالسا ئەسلىگە كەلتۈرۈشنى قايتا سىناڭ</string>
+    <string name="ms_tcp_persist_external">سىرتقى داۋاملىق TCP تەڭشىكى مەۋجۇت؛ ئۆزگەرتىلمىدى</string>
+    <string name="ms_tcp_persist_disable_first">بۇ ئېغىزنى تاقاشتىن بۇرۇن داۋاملىق TCP تەڭشىكىنى ئەسلىگە كەلتۈرۈڭ</string>
+    <string name="ms_huawei_compat_title">Huawei ماسلىشىش قوزغىتىشى</string>
+    <string name="ms_huawei_compat_hint">Android ئەپلىرى ۋە ADB نى يەنىلا قوللايدىغان Huawei ئۈسكۈنىلىرىدە (ساپ HarmonyOS ئەمەس) سىناپ كۆرۈشكە بولىدۇ</string>
+    <string name="ms_huawei_compat_detail">پەقەت بۇ ئەپكە ئالدىن ھوقۇق بېرىلگەن يەرلىك ADB مۇلازىمىتىگە ئۇلىنىدۇ. پورتنى ئاپتوماتىك ئاچمايدۇ ياكى سىستېما بىخەتەرلىكىنى ئايلىنىپ ئۆتمەيدۇ. Android ADB نى قوللىمايدىغان ئۈسكۈنىلەردە ئىشلىمەيدۇ</string>
+</resources>

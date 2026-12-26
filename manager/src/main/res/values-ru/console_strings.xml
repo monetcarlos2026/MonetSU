@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_console_title">Системные журналы</string>
+    <string name="ms_console_hint">Только диагностика приложения, запуска и службы MonetSU</string>
+    <string name="ms_console_disabled">Сначала включите журнал работы в настройках</string>
+    <string name="ms_console_info">Информация</string>
+    <string name="ms_console_live">Текущие</string>
+    <string name="ms_console_record">Запись</string>
+    <string name="ms_console_saved">Сохранённые</string>
+    <string name="ms_console_search">Поиск по журналам</string>
+    <string name="ms_console_share">Поделиться</string>
+    <string name="ms_console_snapshot">Сохранить снимок</string>
+    <string name="ms_console_record_hint">Новые события записываются, пока открыт экран, не более 5 минут или до заполнения лимита; при остановке сохраняется закрытая копия</string>
+    <string name="ms_console_count">Записано событий: %1$d</string>
+    <string name="ms_console_stop_save">Остановить и сохранить</string>
+    <string name="ms_console_start_record">Начать запись</string>
+    <string name="ms_console_back_list">К сохранённым журналам</string>
+    <string name="ms_console_delete">Удалить снимок</string>
+    <string name="ms_console_saved_ok">Снимок сохранён</string>
+    <string name="ms_console_source">Источник</string>
+    <string name="ms_console_level">Уровень</string>
+    <string name="ms_console_retention_short">Хранение</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">發現已授權本機 TCP 連接埠</string>
+    <string name="ms_tcp_discover_start">自動發現本機連接埠並啟動</string>
+    <string name="ms_tcp_discovering">正在檢查本機候選連接埠…</string>
+    <string name="ms_tcp_discover_hint">僅使用現有 ADB 金鑰檢查本機已知連接埠，不掃描區域網路其他裝置、不開放連接埠或跳過配對授權</string>
+    <string name="ms_tcp_discover_none">未發現已授權本機 TCP 連接埠，請先無線配對或使用已授權連線</string>
+    <string name="ms_tcp_persist">持久 TCP（Root）</string>
+    <string name="ms_tcp_persist_hint">選用功能：透過 Root 跨重啟保留已驗證的 MonetSU TCP 連接埠，預設關閉，不會繞過 ADB 授權</string>
+    <string name="ms_tcp_persist_recorded">連接埠 %1$d · 上次驗證通過</string>
+    <string name="ms_tcp_persist_pending">連接埠 %1$d · 可能需要復原</string>
+    <string name="ms_tcp_persist_enable">開啟持久 TCP</string>
+    <string name="ms_tcp_persist_disable">復原持久 TCP 設定</string>
+    <string name="ms_tcp_persist_warning">Root 將使此已授權的非 TLS ADB 連接埠重啟後仍保持監聽，區域網路可能存取該連接埠，請僅在可信網路使用，並在解除安裝 MonetSU 前復原設定</string>
+    <string name="ms_tcp_persist_disable_confirm">是否復原先前未開啟的持久設定？本次開機 TCP 連接埠可能仍需單獨關閉</string>
+    <string name="ms_tcp_persist_owned_required">請先開啟並驗證 MonetSU 自己建立的 TCP 連接埠</string>
+    <string name="ms_tcp_persist_root">需要 Root 授權</string>
+    <string name="ms_tcp_persist_failed">無法驗證持久 TCP 設定，請檢查 Root 與裝置策略；若存在待復原記錄請重試復原</string>
+    <string name="ms_tcp_persist_external">存在其他方式設定的持久 TCP，未修改</string>
+    <string name="ms_tcp_persist_disable_first">請先復原持久 TCP 設定再關閉此連接埠</string>
+    <string name="ms_huawei_compat_title">華為相容啟動</string>
+    <string name="ms_huawei_compat_hint">主要供仍支援 Android 應用及 ADB 的華為裝置（非純血鴻蒙）嘗試使用</string>
+    <string name="ms_huawei_compat_detail">僅連線至本應用已獲授權的本機 ADB 服務，不會自動開啟連接埠或繞過系統安全限制。不支援 Android ADB 的裝置無法使用</string>
+</resources>

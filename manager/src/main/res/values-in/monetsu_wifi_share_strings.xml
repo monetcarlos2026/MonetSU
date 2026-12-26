@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Berbagi hotspot Wi-Fi</string>
+    <string name="ms_wifi_share_home_hint">Bagikan Wi-Fi yang terhubung melalui hotspot sistem</string>
+    <string name="ms_wifi_share_intro">Perangkat yang terhubung ke hotspot ponsel ini dapat mengakses jaringan Wi-Fi saat ini jika didukung sistem</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi dan hotspot bersamaan</string>
+    <string name="ms_wifi_share_supported">Didukung</string>
+    <string name="ms_wifi_share_unsupported">Tidak didukung</string>
+    <string name="ms_wifi_share_wifi">Koneksi Wi-Fi</string>
+    <string name="ms_wifi_share_connected">Terhubung</string>
+    <string name="ms_wifi_share_disconnected">Tidak terhubung</string>
+    <string name="ms_wifi_share_hotspot">Hotspot Wi-Fi sistem</string>
+    <string name="ms_wifi_share_on">Aktif</string>
+    <string name="ms_wifi_share_off">Nonaktif</string>
+    <string name="ms_wifi_share_mobile">Data seluler SIM default</string>
+    <string name="ms_wifi_share_notice">Android memilih jaringan sumber hotspot. Untuk menghindari biaya data seluler, nonaktifkan data seluler pada semua SIM secara manual sebelum mengaktifkan hotspot, lalu matikan hotspot jika Wi-Fi terputus. Indikator ini tidak memverifikasi jaringan sumber hotspot yang sebenarnya</string>
+    <string name="ms_wifi_share_restricted">Kebijakan perangkat membatasi tethering</string>
+    <string name="ms_wifi_share_open_hotspot">Buka setelan hotspot</string>
+    <string name="ms_wifi_share_open_wifi">Buka setelan Wi-Fi</string>
+    <string name="ms_wifi_share_open_data">Buka setelan data seluler</string>
+    <string name="ms_wifi_share_unknown">Tidak diketahui</string>
+    <string name="ms_wifi_share_settings_unavailable">Setelan sistem tidak tersedia</string>
+</resources>

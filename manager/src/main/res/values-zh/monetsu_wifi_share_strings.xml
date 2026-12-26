@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi 热点共享</string>
+    <string name="ms_wifi_share_home_hint">通过系统热点共享当前连接的 Wi-Fi 网络</string>
+    <string name="ms_wifi_share_intro">在系统支持的情况下，让连接本机热点的设备访问本机当前 Wi-Fi 网络</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi 与热点并发</string>
+    <string name="ms_wifi_share_supported">支持</string>
+    <string name="ms_wifi_share_unsupported">不支持</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi 连接</string>
+    <string name="ms_wifi_share_connected">已连接</string>
+    <string name="ms_wifi_share_disconnected">未连接</string>
+    <string name="ms_wifi_share_hotspot">系统 Wi-Fi 热点</string>
+    <string name="ms_wifi_share_on">已开启</string>
+    <string name="ms_wifi_share_off">已关闭</string>
+    <string name="ms_wifi_share_mobile">默认 SIM 卡移动数据</string>
+    <string name="ms_wifi_share_notice">热点网络来源由 Android 系统选择。为避免产生移动数据费用，请在开启热点前手动关闭所有 SIM 卡的移动数据，Wi-Fi 断开后关闭热点。本页状态不能确认热点实际使用的上游网络</string>
+    <string name="ms_wifi_share_restricted">设备策略限制网络共享</string>
+    <string name="ms_wifi_share_open_hotspot">打开热点设置</string>
+    <string name="ms_wifi_share_open_wifi">打开 Wi-Fi 设置</string>
+    <string name="ms_wifi_share_open_data">打开移动数据设置</string>
+    <string name="ms_wifi_share_unknown">无法确认</string>
+    <string name="ms_wifi_share_settings_unavailable">无法打开系统设置</string>
+</resources>

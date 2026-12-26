@@ -131,10 +131,16 @@ class SystemToolsActivity : SubpageActivity() {
         Dialog(onDismissRequest = close) {
             val entrance = rememberDialogEntrance()
             GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Label(title, 21, weight = FontWeight.Bold)
+                FixedDialogLayout(
+                    padding = 20.dp, spacing = 12.dp,
+                    header = {
+                        Label(title, 21, weight = FontWeight.Bold)
+                    },
+                    footer = {
+                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = close)
+                    },
+                ) {
                     content()
-                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = close)
                 }
             }
         }

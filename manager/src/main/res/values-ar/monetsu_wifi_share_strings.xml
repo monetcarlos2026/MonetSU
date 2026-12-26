@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">مشاركة Wi-Fi عبر نقطة الاتصال</string>
+    <string name="ms_wifi_share_home_hint">شارك شبكة Wi-Fi المتصل بها عبر نقطة اتصال النظام</string>
+    <string name="ms_wifi_share_intro">يمكن للأجهزة المتصلة بنقطة اتصال هذا الهاتف الوصول إلى شبكة Wi-Fi الحالية إذا كان النظام يدعم ذلك</string>
+    <string name="ms_wifi_share_concurrency">تشغيل Wi-Fi ونقطة الاتصال معًا</string>
+    <string name="ms_wifi_share_supported">مدعوم</string>
+    <string name="ms_wifi_share_unsupported">غير مدعوم</string>
+    <string name="ms_wifi_share_wifi">اتصال Wi-Fi</string>
+    <string name="ms_wifi_share_connected">متصل</string>
+    <string name="ms_wifi_share_disconnected">غير متصل</string>
+    <string name="ms_wifi_share_hotspot">نقطة اتصال Wi-Fi للنظام</string>
+    <string name="ms_wifi_share_on">مفعّل</string>
+    <string name="ms_wifi_share_off">متوقف</string>
+    <string name="ms_wifi_share_mobile">بيانات الهاتف لشريحة SIM الافتراضية</string>
+    <string name="ms_wifi_share_notice">يختار Android شبكة المصدر لنقطة الاتصال. لتجنب رسوم البيانات، أوقف بيانات الهاتف يدويًا لجميع الشرائح قبل تشغيل نقطة الاتصال، وأوقف نقطة الاتصال عند انقطاع Wi-Fi. لا تتحقق هذه المؤشرات من شبكة المصدر الفعلية</string>
+    <string name="ms_wifi_share_restricted">تقيّد سياسة الجهاز مشاركة الإنترنت</string>
+    <string name="ms_wifi_share_open_hotspot">فتح إعدادات نقطة الاتصال</string>
+    <string name="ms_wifi_share_open_wifi">فتح إعدادات Wi-Fi</string>
+    <string name="ms_wifi_share_open_data">فتح إعدادات بيانات الهاتف</string>
+    <string name="ms_wifi_share_unknown">غير معروف</string>
+    <string name="ms_wifi_share_settings_unavailable">إعدادات النظام غير متاحة</string>
+</resources>

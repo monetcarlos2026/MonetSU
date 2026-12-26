@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_settings_search">Поиск настроек</string>
+    <string name="ms_settings_search_empty">Подходящие настройки не найдены</string>
+</resources>

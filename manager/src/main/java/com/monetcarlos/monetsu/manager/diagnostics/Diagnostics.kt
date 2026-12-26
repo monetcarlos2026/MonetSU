@@ -20,6 +20,7 @@ internal enum class LogRetention(@param:StringRes val label: Int, private val da
 
 internal enum class LogFilter(@param:StringRes val label: Int, val level: RuntimeLog.Level?) {
     ALL(R.string.ms_filter_all, null),
+    INFO(R.string.ms_console_info, RuntimeLog.Level.INFO),
     WARNING(R.string.ms_log_warning, RuntimeLog.Level.WARNING),
     ERROR(R.string.ms_log_error, RuntimeLog.Level.ERROR);
 }

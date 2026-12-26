@@ -6,16 +6,22 @@ import android.view.WindowManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import com.kyant.backdrop.Backdrop
@@ -113,5 +119,33 @@ internal fun GlassDialogPanel(
     CompositionLocalProvider(LocalDialogContent provides true) {
         Column(modifier.fillMaxWidth().dialogGlass(windowBlur = blurEnabled).hdrOptionFill(LocalGlassHdr.current),
             content = content)
+    }
+}
+
+/**
+ * Reserve the title and action area before measuring scrollable content.
+ * The non-filling weight keeps short dialogs compact and limits long bodies
+ * to the remaining safe height, with no scrolling or edge fade over actions.
+ */
+@Composable
+internal fun FixedDialogLayout(
+    padding: Dp = 20.dp,
+    spacing: Dp = 12.dp,
+    header: @Composable ColumnScope.() -> Unit,
+    footer: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth().padding(padding),
+        verticalArrangement = Arrangement.spacedBy(spacing),
+    ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = header)
+        Column(
+            Modifier.fillMaxWidth().weight(1f, fill = false)
+                .clipToBounds().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(spacing),
+            content = content,
+        )
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = footer)
     }
 }

@@ -227,19 +227,22 @@ class FreezeAppsActivity : SubpageActivity() {
             Dialog(onDismissRequest = { showStatusFilter = false }) {
                 val entrance = rememberDialogEntrance()
                 GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                    Column(
-                        Modifier.padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(15.dp),
+                    FixedDialogLayout(
+                        padding = 20.dp, spacing = 15.dp,
+                        header = {
+                            Label(stringResource(R.string.ms_freeze_status), 22, weight = FontWeight.Bold)
+                        },
+                        footer = {
+                            Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) {
+                                showStatusFilter = false
+                            }
+                        },
                     ) {
-                        Label(stringResource(R.string.ms_freeze_status), 22, weight = FontWeight.Bold)
                         ChoiceOptions(Status.entries, status, { stringResource(it.label) }) { option ->
                             if (option != status) {
                                 status = option
                                 selected = emptySet()
                             }
-                            showStatusFilter = false
-                        }
-                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) {
                             showStatusFilter = false
                         }
                     }
@@ -299,8 +302,19 @@ private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onC
     Dialog(onDismissRequest = onDismiss) {
         val entrance = rememberDialogEntrance()
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Label(stringResource(R.string.ms_freeze_confirm), 20, weight = FontWeight.SemiBold)
+            FixedDialogLayout(
+                padding = 18.dp, spacing = 12.dp,
+                header = {
+                    Label(stringResource(R.string.ms_freeze_confirm), 20, weight = FontWeight.SemiBold)
+                },
+                footer = {
+                    if (input == code) {
+                        Action(stringResource(R.string.ms_freeze_selected, apps.size), Modifier.fillMaxWidth(), danger = true,
+                            click = onConfirm)
+                    }
+                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = onDismiss)
+                },
+            ) {
                 Column(Modifier.heightIn(max = 112.dp).verticalScroll(rememberScrollState())) {
                     apps.forEach { Label(it.name, 14, muted()) }
                 }
@@ -308,11 +322,6 @@ private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onC
                 FreezeCodeInput(input) {
                     input = it.mapNotNull(Char::digitToIntOrNull).take(4).joinToString("")
                 }
-                if (input == code) {
-                    Action(stringResource(R.string.ms_freeze_selected, apps.size), Modifier.fillMaxWidth(), danger = true,
-                        click = onConfirm)
-                }
-                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = onDismiss)
             }
         }
     }

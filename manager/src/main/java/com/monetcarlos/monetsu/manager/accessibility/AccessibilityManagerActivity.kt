@@ -196,17 +196,23 @@ class AccessibilityManagerActivity : SubpageActivity() {
                 Dialog(onDismissRequest = { pendingEnable = null }) {
                     val entrance = rememberDialogEntrance()
                     GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Label(service.name, 20, weight = FontWeight.Bold)
-                            Label(stringResource(R.string.ms_access_watch_enable_confirm), 14, muted())
-                            Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
-                                identity.run {
-                                    pendingEnable = null
-                                    applyGrant(service, true)
-                                    refresh()
+                        FixedDialogLayout(
+                            padding = 20.dp, spacing = 12.dp,
+                            header = {
+                                Label(service.name, 20, weight = FontWeight.Bold)
+                            },
+                            footer = {
+                                Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
+                                    identity.run {
+                                        pendingEnable = null
+                                        applyGrant(service, true)
+                                        refresh()
+                                    }
                                 }
-                            }
-                            Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { pendingEnable = null }
+                                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { pendingEnable = null }
+                            },
+                        ) {
+                            Label(stringResource(R.string.ms_access_watch_enable_confirm), 14, muted())
                         }
                     }
                 }

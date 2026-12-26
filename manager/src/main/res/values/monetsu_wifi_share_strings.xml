@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Wi-Fi hotspot sharing</string>
+    <string name="ms_wifi_share_home_hint">Share your connected Wi-Fi through the system hotspot</string>
+    <string name="ms_wifi_share_intro">Let devices connected to this phone\'s hotspot access its current Wi-Fi network, if supported by the system</string>
+    <string name="ms_wifi_share_concurrency">Wi-Fi and hotspot concurrency</string>
+    <string name="ms_wifi_share_supported">Supported</string>
+    <string name="ms_wifi_share_unsupported">Not supported</string>
+    <string name="ms_wifi_share_wifi">Wi-Fi connection</string>
+    <string name="ms_wifi_share_connected">Connected</string>
+    <string name="ms_wifi_share_disconnected">Not connected</string>
+    <string name="ms_wifi_share_hotspot">System Wi-Fi hotspot</string>
+    <string name="ms_wifi_share_on">On</string>
+    <string name="ms_wifi_share_off">Off</string>
+    <string name="ms_wifi_share_mobile">Default SIM mobile data</string>
+    <string name="ms_wifi_share_notice">Android chooses the hotspot\'s upstream network. To avoid cellular charges, manually turn off mobile data on all SIMs before enabling the hotspot and turn off the hotspot if Wi-Fi disconnects. These indicators do not verify the actual hotspot upstream.</string>
+    <string name="ms_wifi_share_restricted">Tethering is restricted by the device policy</string>
+    <string name="ms_wifi_share_open_hotspot">Open hotspot settings</string>
+    <string name="ms_wifi_share_open_wifi">Open Wi-Fi settings</string>
+    <string name="ms_wifi_share_open_data">Open mobile data settings</string>
+    <string name="ms_wifi_share_unknown">Unknown</string>
+    <string name="ms_wifi_share_settings_unavailable">System settings are unavailable</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_oem_guide_xiaomi">設定 → 應用程式設定 → 背景自動啟動，允許 MonetSU 自動啟動；如有電池策略選項，請選擇無限制</string>
+    <string name="ms_oem_guide_huawei">設定或手機管家 → 應用程式啟動管理，將 MonetSU 設為手動管理，允許自動啟動、關聯啟動和背景活動</string>
+    <string name="ms_oem_guide_oplus">設定 → 應用程式 → 自動啟動管理，或應用程式資訊 → 耗電管理，如有相關選項，請允許 MonetSU 自動啟動和背景活動</string>
+    <string name="ms_oem_guide_vivo">設定或 i 管家 → 應用程式管理 → 自動啟動，允許 MonetSU；如有背景高耗電選項，請允許其背景活動</string>
+    <string name="ms_oem_guide_samsung">設定 → 電池 → 背景使用限制，將 MonetSU 加入從不自動休眠的應用程式；如有電池選項，請選擇無限制</string>
+    <string name="ms_oem_guide_asus">手機管家 → 自動啟動管理，如有相關選項，請允許 MonetSU 自動啟動</string>
+    <string name="ms_oem_guide_meizu">安全中心 → 權限管理 → 自動啟動或電量管理，允許 MonetSU 自動啟動與背景活動</string>
+    <string name="ms_oem_guide_transsion">Phone Master → 應用程式管理 → 自動啟動，如有相關選項，請允許 MonetSU</string>
+    <string name="ms_oem_guide_fallback">目前系統版本未開放廠商設定入口，選單名稱可能有所不同。請在下方系統設定中手動授權，MonetSU 不會自動修改這些權限</string>
+    <string name="ms_oem_guide_open_settings">開啟系統設定</string>
+</resources>

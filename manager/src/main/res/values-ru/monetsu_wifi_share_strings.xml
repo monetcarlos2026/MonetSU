@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wifi_share_title">Раздача Wi-Fi через точку доступа</string>
+    <string name="ms_wifi_share_home_hint">Раздача подключённой сети Wi-Fi через системную точку доступа</string>
+    <string name="ms_wifi_share_intro">Если система поддерживает эту возможность, устройства, подключённые к точке доступа телефона, смогут использовать текущую сеть Wi-Fi</string>
+    <string name="ms_wifi_share_concurrency">Одновременная работа Wi-Fi и точки доступа</string>
+    <string name="ms_wifi_share_supported">Поддерживается</string>
+    <string name="ms_wifi_share_unsupported">Не поддерживается</string>
+    <string name="ms_wifi_share_wifi">Подключение Wi-Fi</string>
+    <string name="ms_wifi_share_connected">Подключено</string>
+    <string name="ms_wifi_share_disconnected">Не подключено</string>
+    <string name="ms_wifi_share_hotspot">Системная точка доступа Wi-Fi</string>
+    <string name="ms_wifi_share_on">Включено</string>
+    <string name="ms_wifi_share_off">Выключено</string>
+    <string name="ms_wifi_share_mobile">Мобильные данные SIM по умолчанию</string>
+    <string name="ms_wifi_share_notice">Android выбирает исходную сеть точки доступа. Чтобы избежать расходов, вручную отключите мобильные данные всех SIM перед включением точки доступа и выключите её при отключении Wi-Fi. Эти индикаторы не подтверждают фактическую исходную сеть</string>
+    <string name="ms_wifi_share_restricted">Политика устройства ограничивает раздачу интернета</string>
+    <string name="ms_wifi_share_open_hotspot">Открыть настройки точки доступа</string>
+    <string name="ms_wifi_share_open_wifi">Открыть настройки Wi-Fi</string>
+    <string name="ms_wifi_share_open_data">Открыть настройки мобильных данных</string>
+    <string name="ms_wifi_share_unknown">Неизвестно</string>
+    <string name="ms_wifi_share_settings_unavailable">Системные настройки недоступны</string>
+</resources>

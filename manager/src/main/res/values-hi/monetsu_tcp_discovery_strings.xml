@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_discover">अधिकृत स्थानीय TCP पोर्ट खोजें</string>
+    <string name="ms_tcp_discover_start">स्थानीय पोर्ट खोजें और शुरू करें</string>
+    <string name="ms_tcp_discovering">संभावित स्थानीय पोर्ट जाँचे जा रहे हैं…</string>
+    <string name="ms_tcp_discover_hint">मौजूदा ADB कुंजी से इसी डिवाइस के केवल ज्ञात पोर्ट जाँचें। LAN स्कैन, नया लिसनर या पेयरिंग को बायपास नहीं किया जाता</string>
+    <string name="ms_tcp_discover_none">कोई अधिकृत स्थानीय TCP पोर्ट नहीं मिला। वायरलेस पेयरिंग या मौजूदा अधिकृत कनेक्शन इस्तेमाल करें</string>
+    <string name="ms_tcp_persist">स्थायी TCP (Root)</string>
+    <string name="ms_tcp_persist_hint">वैकल्पिक: Root से प्रमाणित MonetSU TCP पोर्ट रीबूट के बाद भी चालू रखें। डिफ़ॉल्ट रूप से बंद है; ADB प्राधिकरण को बायपास नहीं करता</string>
+    <string name="ms_tcp_persist_recorded">पोर्ट %1$d · पिछली बार सत्यापित</string>
+    <string name="ms_tcp_persist_pending">पोर्ट %1$d · रिकवरी की ज़रूरत हो सकती है</string>
+    <string name="ms_tcp_persist_enable">स्थायी TCP चालू करें</string>
+    <string name="ms_tcp_persist_disable">स्थायी TCP सेटिंग बहाल करें</string>
+    <string name="ms_tcp_persist_warning">Root इस प्रमाणित गैर-TLS ADB पोर्ट को रीबूट के बाद भी खुला रखेगा। LAN से इस तक पहुँच संभव हो सकती है; केवल भरोसेमंद नेटवर्क इस्तेमाल करें और MonetSU अनइंस्टॉल करने से पहले सेटिंग बहाल करें</string>
+    <string name="ms_tcp_persist_disable_confirm">पहले निष्क्रिय स्थायी सेटिंग बहाल करें? वर्तमान बूट का TCP लिसनर अलग से बंद करना पड़ सकता है</string>
+    <string name="ms_tcp_persist_owned_required">पहले MonetSU द्वारा बनाए गए TCP पोर्ट को सक्रिय और सत्यापित करें</string>
+    <string name="ms_tcp_persist_root">Root प्राधिकरण आवश्यक है</string>
+    <string name="ms_tcp_persist_failed">स्थायी TCP सेटिंग सत्यापित नहीं हो सकी। Root और डिवाइस नीति जाँचें; कोई लंबित रिकॉर्ड रहने पर बहाली की फिर कोशिश करें</string>
+    <string name="ms_tcp_persist_external">बाहरी स्थायी TCP सेटिंग मौजूद है; इसे नहीं बदला गया</string>
+    <string name="ms_tcp_persist_disable_first">इस पोर्ट को बंद करने से पहले स्थायी TCP सेटिंग बहाल करें</string>
+    <string name="ms_huawei_compat_title">Huawei संगत स्टार्टअप</string>
+    <string name="ms_huawei_compat_hint">Android ऐप और ADB का समर्थन करने वाले Huawei उपकरणों (मूल HarmonyOS को छोड़कर) पर आज़माएँ</string>
+    <string name="ms_huawei_compat_detail">केवल इस ऐप को पहले से अधिकृत स्थानीय ADB सेवा से कनेक्ट करता है। पोर्ट अपने आप नहीं खोलता और सिस्टम सुरक्षा को नहीं लाँघता। Android ADB के बिना यह सुविधा उपलब्ध नहीं है</string>
+</resources>
