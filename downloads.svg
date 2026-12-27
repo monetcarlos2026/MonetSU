@@ -1,13 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="182" height="26" viewBox="0 0 182 26">
-  <clipPath id="badge-shape">
-    <path d="M16 0H166C182 0 182 0 182 12V14C182 26 182 26 166 26H16C0 26 0 26 0 14V12C0 0 0 0 16 0Z"/>
-  </clipPath>
-  <g clip-path="url(#badge-shape)">
-    <rect width="182" height="26" fill="#343e50"/>
-    <rect x="118" width="64" height="26" fill="#1855a5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="181" height="20" viewBox="0 0 181 20" role="img" aria-label="GitHub Downloads">
+  <title>GitHub Downloads</title>
+  <defs>
+    <clipPath id="clip"><rect width="181" height="20" rx="3"/></clipPath>
+    <linearGradient id="shade" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="119" height="20" fill="#343e50"/>
+    <rect x="119" width="62" height="20" fill="#1855a5"/>
+    <rect width="181" height="20" fill="url(#shade)"/>
   </g>
-  <g fill="#fff" font-family="Verdana, Arial, sans-serif" font-size="10" text-anchor="middle">
-    <text x="59" y="16.5">GitHub Downloads</text>
-    <text x="150" y="16.5" font-weight="bold">8,941</text>
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle" fill="white">
+    <g fill="#010101" opacity=".3"><text x="59.5" y="15">GitHub Downloads</text><text x="150" y="15">12,374</text></g>
+    <text x="59.5" y="14">GitHub Downloads</text><text x="150" y="14">12,374</text>
   </g>
 </svg>
