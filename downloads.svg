@@ -10,7 +10,7 @@
     <rect width="181" height="20" fill="url(#shade)"/>
   </g>
   <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle" fill="white">
-    <g fill="#010101" opacity=".3"><text x="59.5" y="15">GitHub Downloads</text><text x="150" y="15">14,083</text></g>
-    <text x="59.5" y="14">GitHub Downloads</text><text x="150" y="14">14,083</text>
+    <g fill="#010101" opacity=".3"><text x="59.5" y="15">GitHub Downloads</text><text x="150" y="15">14,186</text></g>
+    <text x="59.5" y="14">GitHub Downloads</text><text x="150" y="14">14,186</text>
   </g>
 </svg>
