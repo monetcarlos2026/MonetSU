@@ -343,14 +343,21 @@ class MainActivity : LocalizedActivity() {
     private var updateJob: Job? = null
     private var shortcutPhoto by mutableStateOf<Bitmap?>(null)
     private var shortcutPinRequested by mutableStateOf(false)
+    private var launcherIconJob: Job? = null
     private val iconPreferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == LauncherIcons.STYLE_KEY) {
-            iconStyle = LauncherIcons.current()
-            LauncherDestination.publish(this)
-        }
-        if (key == LauncherIcons.PENDING_PIN && detailPage?.sheet == Sheet.APP_ICON_PIN &&
-            !LauncherIcons.hasPendingPin() && LauncherIcons.hasPinnedIcon(this)) {
-            dismissSheet()
+        lifecycleScope.launch {
+            if (key == LauncherIcons.STYLE_KEY) {
+                iconStyle = LauncherIcons.current()
+                withContext(Dispatchers.IO) { LauncherDestination.publish(this@MainActivity) }
+            }
+            if (key == LauncherIcons.PENDING_PIN && detailPage?.sheet == Sheet.APP_ICON_PIN &&
+                !LauncherIcons.hasPendingPin()) {
+                val page = detailPage
+                val pinned = withContext(Dispatchers.IO) {
+                    optionalStatus("launcher-icon-pin") { LauncherIcons.hasPinnedIcon(this@MainActivity) } == true
+                }
+                if (pinned && detailPage === page && !LauncherIcons.hasPendingPin()) dismissSheet()
+            }
         }
     }
     private val pickIcon = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -2538,17 +2545,39 @@ class MainActivity : LocalizedActivity() {
     }
 
     private fun requestShortcutIcon(photo: Bitmap) {
-        val result = try {
-            LauncherIcons.applyPhoto(this, photo)
-        } catch (_: IllegalStateException) {
-            LauncherIcons.PhotoResult.UNAVAILABLE
-        } catch (_: SecurityException) {
-            LauncherIcons.PhotoResult.UNAVAILABLE
+        if (launcherIconJob?.isActive == true) return
+        val page = detailPage
+        launcherIconJob = lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                try {
+                    LauncherIcons.applyPhoto(this@MainActivity, photo)
+                } catch (_: IllegalStateException) {
+                    LauncherIcons.PhotoResult.UNAVAILABLE
+                } catch (_: SecurityException) {
+                    LauncherIcons.PhotoResult.UNAVAILABLE
+                }
+            }
+            if (detailPage !== page || shortcutPhoto !== photo) return@launch
+            if (result == LauncherIcons.PhotoResult.UPDATED) {
+                dismissSheet()
+            } else {
+                shortcutPinRequested = result == LauncherIcons.PhotoResult.REQUESTED
+            }
         }
-        if (result == LauncherIcons.PhotoResult.UPDATED) {
-            dismissSheet()
-        } else {
-            shortcutPinRequested = result == LauncherIcons.PhotoResult.REQUESTED
+    }
+
+    private fun selectBuiltInLauncherIcon(style: LauncherIconStyle) {
+        if (launcherIconJob?.isActive == true) return
+        val page = detailPage
+        launcherIconJob = lifecycleScope.launch {
+            try {
+                withContext(Dispatchers.IO) { LauncherIcons.setBuiltIn(this@MainActivity, style) }
+                if (detailPage === page) dismissSheet()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (detailPage === page) toast(getString(R.string.ms_app_icon_error))
+            }
         }
     }
 
@@ -3076,14 +3105,7 @@ class MainActivity : LocalizedActivity() {
                                 LauncherIconStyle.entries.filter { it != LauncherIconStyle.CUSTOM },
                                 iconStyle, label = { stringResource(it.label) },
                                 icon = { Image(painterResource(it.icon), null, Modifier.size(38.dp)) },
-                            ) { style ->
-                                try {
-                                    LauncherIcons.setBuiltIn(this@MainActivity, style)
-                                    dismissSheet()
-                                } catch (_: Exception) {
-                                    toast(getString(R.string.ms_app_icon_error))
-                                }
-                            }
+                            ) { style -> selectBuiltInLauncherIcon(style) }
                             Block {
                                 Line(stringResource(LauncherIconStyle.CUSTOM.label),
                                     stringResource(R.string.ms_app_icon_custom_hint),
