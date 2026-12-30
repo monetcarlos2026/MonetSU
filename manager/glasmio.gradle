@@ -573,7 +573,7 @@ import com.monetcarlos.monetsu.manager.glass.useXavierGlass'''
     }
     into generated
 }
-android.sourceSets.main.java.srcDir(generated)
+android.sourceSets.main.java.srcDir(generated.get().asFile)
 tasks.configureEach {
     if (name == 'preBuild' || name.startsWith('configureCMake') || name.startsWith('buildCMake')) dependsOn(unpack)
 }

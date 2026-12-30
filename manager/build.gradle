@@ -79,9 +79,9 @@ materialThemeBuilder {
     generateTextColors = true
 }
 
-afterEvaluate {
-    tasks.getByName('preReleaseBuild').dependsOn(':shell:assembleRelease')
-    tasks.getByName('preDebugBuild').dependsOn(':shell:assembleDebug')
+tasks.configureEach {
+    if (name == 'preReleaseBuild') dependsOn(':shell:assembleRelease')
+    if (name == 'preDebugBuild') dependsOn(':shell:assembleDebug')
 }
 
 ['debug', 'release'].each { buildType ->
@@ -98,7 +98,7 @@ afterEvaluate {
         }
         into(generatedAssets)
     }
-    android.sourceSets.named(buildType) { assets.srcDir(generatedAssets) }
+    android.sourceSets.named(buildType) { assets.srcDir(generatedAssets.get().asFile) }
     tasks.configureEach {
         if (name == "pre${nameSuffix}Build") dependsOn(bundleCompat)
     }

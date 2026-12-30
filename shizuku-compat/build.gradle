@@ -38,7 +38,7 @@ android {
         includeInApk false
     }
 
-    sourceSets.main.res.srcDir(launcherResources)
+    sourceSets.main.res.srcDir(launcherResources.get().asFile)
 }
 
 tasks.configureEach {
